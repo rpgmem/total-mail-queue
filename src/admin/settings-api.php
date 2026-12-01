@@ -94,7 +94,7 @@ final class SettingsApi {
 			),
 			'wp_tmq_section_log'        => array(
 				'title'  => __( 'Log', 'total-mail-queue' ),
-				'icon'   => 'list',
+				'icon'   => 'history',
 				'fields' => array(
 					'wp_tmq_log'           => array( __( 'Log', 'total-mail-queue' ), 'renderLog' ),
 					'wp_tmq_log_drop_body' => array( __( 'Message after sending', 'total-mail-queue' ), 'renderLogDropBody' ),
