@@ -21,7 +21,7 @@ final class AccessSettings {
 	 */
 	public static function render(): void {
 		echo '<div class="tmq-box tmq-settings-card tmq-access-card">';
-		echo Icons::heading( 'access', __( 'Access', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'users', __( 'Access', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p class="description">' . esc_html__( 'Administrators always have full access. Other roles see the plugin only when allowed here. View opens the Log, Retention, Sources and the documentation, read-only. Manage also changes settings, sources and templates, runs bulk actions and shows message bodies. SMTP accounts, Export / Import and this card stay with administrators, and so do the bodies of the emails that carry a one-time account link, such as a password reset.', 'total-mail-queue' ) . '</p>';
 
 		$roles = Access::grantableRoles();

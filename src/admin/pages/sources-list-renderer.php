@@ -95,7 +95,7 @@ final class SourcesListRenderer {
 			array(
 				'label'    => __( 'Disable group', 'total-mail-queue' ),
 				'category' => 'caution',
-				'icon'     => 'cross',
+				'icon'     => 'x',
 				'type'     => 'submit',
 				'name'     => 'wp_tmq_sources_group_action',
 				'value'    => 'disable',

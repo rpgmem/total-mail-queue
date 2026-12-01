@@ -84,9 +84,9 @@
 		var controls = {
 			zoomOut: button( 'zoom-out', labels.zoomOut, 'minus' ),
 			zoomIn: button( 'zoom-in', labels.zoomIn, 'plus' ),
-			close: button( 'close', labels.close, 'cross' ),
-			previous: button( 'previous', labels.previous, 'previous' ),
-			next: button( 'next', labels.next, 'next' ),
+			close: button( 'close', labels.close, 'x' ),
+			previous: button( 'previous', labels.previous, 'chevron-left' ),
+			next: button( 'next', labels.next, 'chevron-right' ),
 		};
 
 		var tools = document.createElement( 'div' );

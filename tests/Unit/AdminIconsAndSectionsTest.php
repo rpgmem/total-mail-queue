@@ -36,7 +36,7 @@ final class AdminIconsAndSectionsTest extends TestCase {
     }
 
     public function test_the_tag_is_decorative_and_unknown_names_print_nothing(): void {
-        self::assertSame( '<span class="tmq-icon tmq-icon-log" aria-hidden="true"></span>', Icons::tag( 'log' ) );
+        self::assertSame( '<span class="tmq-icon tmq-icon-list" aria-hidden="true"></span>', Icons::tag( 'list' ) );
         self::assertSame( '', Icons::tag( 'no-such-icon' ) );
     }
 
