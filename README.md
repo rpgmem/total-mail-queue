@@ -79,6 +79,6 @@ The queue is sent by WP-Cron, so make sure it runs reliably. On a site behind a 
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release.
 - This plugin is a fork of [Mail Queue](https://wordpress.org/plugins/mail-queue/) by WDM, which is GPLv3 or later.
-- `lib/html2text` is [html2text](https://github.com/soundasleep/html2text), MIT, with its own `LICENSE.md`.
+- `lib/html2text-2.1.0` is [html2text](https://github.com/soundasleep/html2text) 2.1.0, MIT, with its own `LICENSE.md`; the folder names the release, and `HtmlPreview::HTML2TEXT_VERSION` builds the path from it.
 
 Every screenshot above comes from a throwaway WordPress filled with invented people and data. `.github/scripts/screenshots/` holds the two scripts that rebuild them: `seed.php` and `capture.mjs`.
