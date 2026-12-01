@@ -17,6 +17,14 @@ namespace TotalMailQueue\Support;
 final class HtmlPreview {
 
 	/**
+	 * The vendored html2text release (soundasleep/html2text, MIT). The folder
+	 * under `lib/` carries it, and the path below is built from it, so a bump
+	 * that does not rename the folder fails loudly instead of loading the old
+	 * copy (#218).
+	 */
+	public const HTML2TEXT_VERSION = '2.1.0';
+
+	/**
 	 * Render the message body as an HTML preview with collapsible sections.
 	 *
 	 * @param string $message            Raw message body as stored in the queue.
@@ -44,7 +52,7 @@ final class HtmlPreview {
 				$footer = '';
 			}
 			if ( ! function_exists( 'convert_html_to_text' ) ) {
-				require_once dirname( __DIR__, 2 ) . '/lib/html2text/html2text.php';
+				require_once self::html2textDir() . '/html2text.php';
 			}
 			$internal_errors = libxml_use_internal_errors( true );
 			$text            = convert_html_to_text( $body );
@@ -75,5 +83,12 @@ final class HtmlPreview {
 	public static function redactBase64( string $html ): string {
 		$result = preg_replace( '/;base64,[^"\']+("|\')+/', ';base64, [...] $1', $html );
 		return is_string( $result ) ? $result : $html;
+	}
+
+	/**
+	 * The vendored html2text folder, named for its release.
+	 */
+	public static function html2textDir(): string {
+		return dirname( __DIR__, 2 ) . '/lib/html2text-' . self::HTML2TEXT_VERSION;
 	}
 }

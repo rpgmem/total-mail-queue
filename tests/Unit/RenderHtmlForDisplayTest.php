@@ -45,4 +45,18 @@ final class RenderHtmlForDisplayTest extends TestCase {
         self::assertStringNotContainsString( 'BBBB', $rendered );
         self::assertSame( 2, substr_count( $rendered, '[...]' ) );
     }
+
+    // The Text tab is drawn by the vendored html2text, loaded from the folder
+    // named for its release (#218): a wrong path is a fatal error here.
+    public function test_the_text_tab_converts_the_html_body_with_the_vendored_html2text(): void {
+        $message = '<html><head><title>T</title></head><body><p>Hello <a href="https://example.test/a">the link</a></p></body></html>';
+
+        $rendered = \TotalMailQueue\Support\HtmlPreview::renderListMessage( $message, true );
+
+        self::assertSame( 1, preg_match( '#<pre class="tmq-email-plain-text">(.*?)</pre>#s', $rendered, $m ) );
+        self::assertStringContainsString( 'Hello', $m[1] );
+        self::assertStringContainsString( 'https://example.test/a', $m[1], 'html2text keeps the link target.' );
+        self::assertStringNotContainsString( '&lt;p&gt;', $m[1], 'the tags are gone from the text.' );
+        self::assertTrue( function_exists( 'convert_html_to_text' ) );
+    }
 }
