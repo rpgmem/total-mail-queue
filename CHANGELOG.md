@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The vendored html2text names its release** (#218). It lives in `lib/html2text-2.1.0/`, loaded from `HtmlPreview::HTML2TEXT_VERSION`, so a bump has to rename the folder; a test freezes what `lib/` holds. The library is unchanged.
+
 ## [3.3.0] (2026-11-08) — `6fdcbaf`
 
 ### Added
