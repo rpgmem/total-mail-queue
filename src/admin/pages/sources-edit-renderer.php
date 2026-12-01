@@ -55,7 +55,7 @@ final class SourcesEditRenderer {
 			__( 'Edit source: %s', 'total-mail-queue' ),
 			(string) $row['source_key']
 		);
-		echo Icons::heading( 'sources', $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'tag', $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p class="description">' . esc_html__( 'Leave a field empty to fall back to the translated default. The override only affects what you see in the admin — the source_key, detection and enforcement stay identical.', 'total-mail-queue' ) . '</p>';
 
 		echo '<table class="form-table">';
@@ -172,7 +172,7 @@ final class SourcesEditRenderer {
 		Button::render(
 			array(
 				'label' => __( 'Cancel', 'total-mail-queue' ),
-				'icon'  => 'cross',
+				'icon'  => 'x',
 				'href'  => $cancel_url,
 			)
 		);
@@ -201,7 +201,7 @@ final class SourcesEditRenderer {
 		$skip_wrap        = ! empty( $row['skip_template_wrap'] );
 
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'templates', __( 'Template override (subject + body)', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout', __( 'Template override (subject + body)', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p class="description">' . esc_html__( 'Edit the subject and body sent for this WP-core email. Leave a field empty to keep the WordPress default.', 'total-mail-queue' );
 
 		// Token list for this template.

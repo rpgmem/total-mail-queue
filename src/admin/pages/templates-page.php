@@ -124,7 +124,7 @@ final class TemplatesPage {
 	private static function renderPreview( array $options ): void {
 		echo '<aside class="tmq-templates-preview">';
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'preview', __( 'Preview', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'eye', __( 'Preview', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p class="description">' . esc_html__( 'A sample email with the settings on this screen. It updates as you edit; save to apply them to real mail.', 'total-mail-queue' ) . '</p>';
 		echo '<iframe class="tmq-templates-preview-frame" title="' . esc_attr__( 'Email preview', 'total-mail-queue' ) . '" sandbox=""'
 			. ' data-action="' . esc_attr( Preview::ACTION ) . '" data-nonce="' . esc_attr( wp_create_nonce( Preview::NONCE ) ) . '"'
@@ -227,7 +227,7 @@ final class TemplatesPage {
 	private static function renderToggleSection( array $options ): void {
 		$enabled = ! empty( $options['enabled'] );
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'templates', __( 'HTML Template Engine', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout', __( 'HTML Template Engine', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 
 		if ( ! $enabled ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The template engine is currently off — outgoing emails are sent as-is. Switch it on below.', 'total-mail-queue' ) . '</p></div>';
@@ -256,7 +256,7 @@ final class TemplatesPage {
 	 */
 	private static function renderHeaderSection( array $options ): void {
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'header', __( 'Header', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout-header', __( 'Header', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<table class="form-table"><tbody>';
 
 		self::renderColorRow( __( 'Background color', 'total-mail-queue' ), 'header_bg', (string) $options['header_bg'] );
@@ -286,7 +286,7 @@ final class TemplatesPage {
 	 */
 	private static function renderBodySection( array $options ): void {
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'body', __( 'Body', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout-body', __( 'Body', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<table class="form-table"><tbody>';
 
 		self::renderColorRow( __( 'Background color', 'total-mail-queue' ), 'body_bg', (string) $options['body_bg'] );
@@ -319,7 +319,7 @@ final class TemplatesPage {
 	 */
 	private static function renderFooterSection( array $options ): void {
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'footer', __( 'Footer', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout-footer', __( 'Footer', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<table class="form-table"><tbody>';
 
 		self::renderColorRow( __( 'Background color', 'total-mail-queue' ), 'footer_bg', (string) $options['footer_bg'] );
@@ -353,7 +353,7 @@ final class TemplatesPage {
 	 */
 	private static function renderWrapperSection( array $options ): void {
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'wrapper', __( 'Wrapper', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'layout-wrapper', __( 'Wrapper', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<table class="form-table"><tbody>';
 
 		self::renderColorRow( __( 'Outer background color', 'total-mail-queue' ), 'wrapper_bg', (string) $options['wrapper_bg'] );
@@ -437,7 +437,7 @@ final class TemplatesPage {
 		Button::render(
 			array(
 				'label' => __( 'Choose image…', 'total-mail-queue' ),
-				'icon'  => 'image',
+				'icon'  => 'logo',
 				'class' => 'tmq-media-pick',
 				'attrs' => array( 'data-target' => $id ),
 			)

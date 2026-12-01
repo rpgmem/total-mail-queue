@@ -95,9 +95,9 @@ describe( 'opening', () => {
 		const icons = {
 			'zoom-out': 'minus',
 			'zoom-in': 'plus',
-			close: 'cross',
-			previous: 'previous',
-			next: 'next',
+			close: 'x',
+			previous: 'chevron-left',
+			next: 'chevron-right',
 		};
 		Object.keys( icons ).forEach( ( name ) => {
 			const control = viewer().querySelector( '.tmq-shots__' + name );

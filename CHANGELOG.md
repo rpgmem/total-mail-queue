@@ -10,6 +10,7 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **The vendored html2text names its release** (#218). It lives in `lib/html2text-2.1.0/`, loaded from `HtmlPreview::HTML2TEXT_VERSION`, so a bump has to rename the folder; a test freezes what `lib/` holds. The library is unchanged.
+- **The admin screens follow Free Form Certificate's current layout** (#221). The tab menu is its own card and stays in view, cards are flat with 8 px corners, a list sits in one card, and Settings keeps Save in a side column; no outer box and no width cap. Every icon takes Free Form Certificate's name; the alert icon becomes its bell.
 
 ## [3.3.0] (2026-11-08) — `6fdcbaf`
 

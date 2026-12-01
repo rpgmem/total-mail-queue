@@ -94,7 +94,7 @@ final class SettingsApi {
 			),
 			'wp_tmq_section_log'        => array(
 				'title'  => __( 'Log', 'total-mail-queue' ),
-				'icon'   => 'log',
+				'icon'   => 'list',
 				'fields' => array(
 					'wp_tmq_log'           => array( __( 'Log', 'total-mail-queue' ), 'renderLog' ),
 					'wp_tmq_log_drop_body' => array( __( 'Message after sending', 'total-mail-queue' ), 'renderLogDropBody' ),
@@ -102,7 +102,7 @@ final class SettingsApi {
 			),
 			'wp_tmq_section_alerts'     => array(
 				'title'  => __( 'Alerts', 'total-mail-queue' ),
-				'icon'   => 'alert',
+				'icon'   => 'bell',
 				'fields' => array(
 					'wp_tmq_alert_status' => array( __( 'Alert enabled', 'total-mail-queue' ), 'renderAlertStatus' ),
 					'wp_tmq_sensitivity'  => array( __( 'Alert Sensitivity', 'total-mail-queue' ), 'renderSensitivity' ),
@@ -120,7 +120,7 @@ final class SettingsApi {
 			),
 			'wp_tmq_section_appearance' => array(
 				'title'  => __( 'Appearance', 'total-mail-queue' ),
-				'icon'   => 'theme',
+				'icon'   => 'dark-mode',
 				'fields' => array(
 					'wp_tmq_dark_mode' => array( __( 'Dark Mode', 'total-mail-queue' ), 'renderDarkMode' ),
 				),

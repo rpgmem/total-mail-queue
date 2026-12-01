@@ -49,6 +49,11 @@ final class PluginPage {
 	public const TAB_DOCS      = 'wp_tmq_mail_queue-tab-docs';
 
 	/**
+	 * The settings form's id, which the side column's Save names.
+	 */
+	public const SETTINGS_FORM = 'tmq-settings-form';
+
+	/**
 	 * Page entry point — invoked by every submenu the {@see Menu} registers.
 	 */
 	public static function render(): void {
@@ -213,10 +218,23 @@ final class PluginPage {
 	 * @param string $import_notice Already-rendered notice HTML from the import flow.
 	 */
 	private static function renderSettingsTab( string $import_notice ): void {
-		echo '<form action="options.php" method="post">';
+		// Free Form Certificate's settings layout: the cards, and beside them
+		// a side column whose Save submits the settings form through `form=`,
+		// so it stays in view while the cards scroll.
+		echo '<div class="tmq-tabs__body"><div class="tmq-tabs__main">';
+		echo '<form id="' . esc_attr( self::SETTINGS_FORM ) . '" action="options.php" method="post">';
 		settings_fields( SettingsApi::GROUP );
 		do_settings_sections( SettingsApi::PAGE );
-		echo '<p class="submit">';
+		echo '</form>';
+
+		// Who may use the plugin, and moving SMTP accounts between sites,
+		// stay with administrators.
+		if ( Access::isAdmin() ) {
+			self::renderAdminSections( $import_notice );
+		}
+
+		echo '</div><aside class="tmq-tabs__side">';
+		echo '<div class="tmq-box tmq-save-card">';
 		Button::render(
 			array(
 				'label'    => __( 'Save Changes', 'total-mail-queue' ),
@@ -225,17 +243,19 @@ final class PluginPage {
 				'type'     => 'submit',
 				'name'     => 'submit',
 				'id'       => 'submit',
+				'attrs'    => array( 'form' => self::SETTINGS_FORM ),
 			)
 		);
-		echo '</p>';
-		echo '</form>';
+		echo '</div></aside></div>';
+	}
 
-		// Who may use the plugin, and moving SMTP accounts between sites,
-		// stay with administrators.
-		if ( ! Access::isAdmin() ) {
-			return;
-		}
-
+	/**
+	 * The Settings tab's administrator-only sections: who may use the
+	 * plugin, and export / import.
+	 *
+	 * @param string $import_notice Already-rendered notice HTML from the import flow.
+	 */
+	private static function renderAdminSections( string $import_notice ): void {
 		AccessSettings::render();
 
 		echo '<h2 class="tmq-section-title">' . esc_html__( 'Export / Import', 'total-mail-queue' ) . '</h2>';
@@ -248,7 +268,7 @@ final class PluginPage {
 
 		// Export.
 		echo '<div class="tmq-box">';
-		echo Icons::heading( 'export', __( 'Export', 'total-mail-queue' ), 'h3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'download', __( 'Export', 'total-mail-queue' ), 'h3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p>' . esc_html__( 'Download an XML file with all plugin settings and SMTP accounts. Passwords are included in encrypted form and can only be imported on a site with the same WordPress salt keys.', 'total-mail-queue' ) . '</p>';
 		echo '<form method="post">';
 		wp_nonce_field( 'wp_tmq_export', 'wp_tmq_export_nonce' );
@@ -256,7 +276,7 @@ final class PluginPage {
 			array(
 				'label'    => __( 'Export Settings', 'total-mail-queue' ),
 				'category' => 'primary',
-				'icon'     => 'export',
+				'icon'     => 'download',
 				'type'     => 'submit',
 				'name'     => 'wp_tmq_export',
 			)
@@ -266,7 +286,7 @@ final class PluginPage {
 
 		// Import.
 		echo '<div class="tmq-box">';
-		echo Icons::heading( 'import', __( 'Import', 'total-mail-queue' ), 'h3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'upload', __( 'Import', 'total-mail-queue' ), 'h3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p>' . esc_html__( 'Upload a previously exported XML file to restore settings and SMTP accounts. This will replace all current settings and SMTP accounts.', 'total-mail-queue' ) . '</p>';
 		echo '<form method="post" enctype="multipart/form-data">';
 		wp_nonce_field( 'wp_tmq_import', 'wp_tmq_import_nonce' );
@@ -275,7 +295,7 @@ final class PluginPage {
 			array(
 				'label'    => __( 'Import Settings', 'total-mail-queue' ),
 				'category' => 'danger',
-				'icon'     => 'import',
+				'icon'     => 'upload',
 				'type'     => 'submit',
 				'name'     => 'wp_tmq_import',
 				'confirm'  => __( 'This will replace all current settings and SMTP accounts. Continue?', 'total-mail-queue' ),
@@ -291,12 +311,15 @@ final class PluginPage {
 	 * Log tab — wraps the {@see LogTable} subclass.
 	 */
 	private static function renderLogTab(): void {
+		// A list screen holds its list in one card, as FFC's section pages do.
+		echo '<div class="tmq-box tmq-list-card">';
 		LogTable::renderFilterForm( self::TAB_LOG );
 		echo '<form method="post" class="tmq-table-scroll">';
 		$logtable = new LogTable( LogTable::MODE_LOG );
 		$logtable->prepare_items();
 		$logtable->display();
 		echo '</form>';
+		echo '</div>';
 	}
 
 	/**
@@ -305,6 +328,7 @@ final class PluginPage {
 	 */
 	private static function renderQueueTab(): void {
 		$options = Options::get();
+		echo '<div class="tmq-box tmq-list-card">';
 
 		// "Resent N email(s)" success notice carried by the resend redirect.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flash flag, not destructive.
@@ -349,5 +373,6 @@ final class PluginPage {
 		$queuetable->prepare_items();
 		$queuetable->display();
 		echo '</form>';
+		echo '</div>';
 	}
 }
