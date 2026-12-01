@@ -70,6 +70,9 @@ final class Icons {
 		'filter'         => '<path d="M3 5h18l-7 8v6l-4-2v-4z"/>',
 		'logo'           => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
 		'network'        => '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>',
+		'history'        => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/>',
+		'key'            => '<circle cx="7.5" cy="15.5" r="4"/><path d="M10.5 12.5L20 3M16 7l3 3M13.5 9.5l2 2"/>',
+		'code'           => '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
 		'chevron-left'   => '<path d="M15 6l-6 6 6 6"/>',
 	);
 
@@ -96,9 +99,9 @@ final class Icons {
 	 */
 	public const TABS = array(
 		PluginPage::TAB_SETTINGS  => 'settings',
-		PluginPage::TAB_LOG       => 'list',
+		PluginPage::TAB_LOG       => 'history',
 		PluginPage::TAB_QUEUE     => 'inbox',
-		PluginPage::TAB_SMTP      => 'server',
+		PluginPage::TAB_SMTP      => 'send',
 		PluginPage::TAB_SOURCES   => 'tag',
 		PluginPage::TAB_TEMPLATES => 'layout',
 		PluginPage::TAB_CRON_INFO => 'clock',

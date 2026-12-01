@@ -28,7 +28,7 @@ final class SmtpListRenderer {
 		$accounts = SmtpRepository::all();
 
 		echo '<div class="tmq-section tmq-box tmq-list-card">';
-		echo Icons::heading( 'server', __( 'SMTP Accounts', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'send', __( 'SMTP Accounts', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<p>';
 		Button::render(
 			array(

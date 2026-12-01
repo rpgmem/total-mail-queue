@@ -2745,7 +2745,15 @@ msgid " and "
 msgstr ""
 
 #: src/admin/documentation.php:216
-msgid "How to set up and run Total Mail Queue, one topic per card. Search or pick a topic; on a wide screen the navigation stays beside the text while you read."
+msgid "Complete Plugin Documentation"
+msgstr ""
+
+#: src/admin/documentation.php:216
+msgid "This plugin holds the emails WordPress sends in a queue, sends them at the pace and through the SMTP accounts you choose, keeps a log you can search, and alerts you when the site sends more than usual."
+msgstr ""
+
+#: src/admin/documentation.php:216
+msgid "Free software under the AGPLv3 or later, made in Brazil: free of charge forever, with no paid edition, locked feature or subscription."
 msgstr ""
 
 #: src/admin/documentation.php:222

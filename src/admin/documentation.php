@@ -75,7 +75,7 @@ final class Documentation {
 					),
 					array(
 						'anchor' => 'access',
-						'icon'   => 'users',
+						'icon'   => 'key',
 						'title'  => __( 'Access by role', 'total-mail-queue' ),
 						'file'   => 'access.php',
 					),
@@ -95,12 +95,12 @@ final class Documentation {
 			),
 			array(
 				'tabs'   => array( PluginPage::TAB_LOG, PluginPage::TAB_QUEUE ),
-				'icon'   => 'list',
+				'icon'   => 'history',
 				'title'  => self::tabsTitle( array( PluginPage::TAB_LOG, PluginPage::TAB_QUEUE ) ),
 				'topics' => array(
 					array(
 						'anchor' => 'log-and-retention',
-						'icon'   => 'list',
+						'icon'   => 'history',
 						'title'  => __( 'Log and retention', 'total-mail-queue' ),
 						'file'   => 'log-and-retention.php',
 					),
@@ -108,12 +108,12 @@ final class Documentation {
 			),
 			array(
 				'tabs'   => array( PluginPage::TAB_SMTP ),
-				'icon'   => 'server',
+				'icon'   => 'send',
 				'title'  => self::tabsTitle( array( PluginPage::TAB_SMTP ) ),
 				'topics' => array(
 					array(
 						'anchor' => 'smtp-accounts',
-						'icon'   => 'server',
+						'icon'   => 'send',
 						'title'  => __( 'SMTP accounts', 'total-mail-queue' ),
 						'file'   => 'smtp-accounts.php',
 					),
@@ -165,13 +165,13 @@ final class Documentation {
 				'topics' => array(
 					array(
 						'anchor' => 'developers',
-						'icon'   => 'advanced',
+						'icon'   => 'code',
 						'title'  => __( 'For developers', 'total-mail-queue' ),
 						'file'   => 'developers.php',
 					),
 					array(
 						'anchor' => 'updates-and-data',
-						'icon'   => 'inbox',
+						'icon'   => 'sync',
 						'title'  => __( 'Updates, stored data and uninstall', 'total-mail-queue' ),
 						'file'   => 'updates-and-data.php',
 					),
@@ -226,16 +226,9 @@ final class Documentation {
 	 * @param string $plugin_file The plugin's main file, read for the credits line.
 	 */
 	public static function render( string $banner_url, string $plugin_file ): void {
-		echo '<div class="tmq-banner"><img src="' . esc_url( $banner_url ) . '" alt="" width="1544" height="500" loading="lazy" /></div>';
-
-		echo '<div class="tmq-box tmq-docs-intro">';
-		echo Icons::heading( 'book', __( 'Documentation', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
-		echo '<p>' . esc_html__( 'How to set up and run Total Mail Queue, one topic per card. Search or pick a topic; on a wide screen the navigation stays beside the text while you read.', 'total-mail-queue' ) . '</p>';
-		echo self::credits( $plugin_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- credits() escapes every part it prints.
-		echo '</div>';
-
-		// Quick navigation: a column beside the topics that stays in view while
-		// they scroll, and the search box filters both its links and the cards.
+		// The topics, and beside them, as in Free Form Certificate, the quick
+		// navigation in a side column that stays in view while they scroll;
+		// the search box filters both its links and the cards.
 		echo '<div class="tmq-docs-layout">';
 		echo '<nav class="tmq-box tmq-docs-index" id="' . esc_attr( self::INDEX_ANCHOR ) . '" aria-label="' . esc_attr__( 'Quick Navigation', 'total-mail-queue' ) . '">';
 		echo Icons::heading( 'search', __( 'Quick Navigation', 'total-mail-queue' ), 'h3' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
@@ -264,6 +257,17 @@ final class Documentation {
 		echo '</nav>';
 
 		echo '<div class="tmq-docs-topics">';
+		echo '<div class="tmq-banner"><img src="' . esc_url( $banner_url ) . '" alt="" width="1544" height="500" loading="lazy" /></div>';
+
+		// The opening card, as Free Form Certificate's documentation opens:
+		// what the plugin does, who made it, where its code lives, its licence.
+		echo '<div class="tmq-box tmq-docs-intro">';
+		echo Icons::heading( 'book', __( 'Complete Plugin Documentation', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo '<p>' . esc_html__( 'This plugin holds the emails WordPress sends in a queue, sends them at the pace and through the SMTP accounts you choose, keeps a log you can search, and alerts you when the site sends more than usual.', 'total-mail-queue' ) . '</p>';
+		echo self::credits( $plugin_file ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- credits() escapes every part it prints.
+		echo '<p>' . esc_html__( 'Free software under the AGPLv3 or later, made in Brazil: free of charge forever, with no paid edition, locked feature or subscription.', 'total-mail-queue' ) . '</p>';
+		echo '</div>';
+
 		foreach ( self::topics() as $topic ) {
 			echo '<section class="tmq-box tmq-docs-topic" id="' . esc_attr( $topic['anchor'] ) . '">';
 			echo Icons::heading( $topic['icon'], $topic['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
