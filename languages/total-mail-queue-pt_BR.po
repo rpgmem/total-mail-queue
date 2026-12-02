@@ -2755,8 +2755,16 @@ msgid " and "
 msgstr " e "
 
 #: src/admin/documentation.php:216
-msgid "How to set up and run Total Mail Queue, one topic per card. Search or pick a topic; on a wide screen the navigation stays beside the text while you read."
-msgstr "Como configurar e operar o Total Mail Queue, um tópico por cartão. Busque ou escolha um tópico; em telas largas a navegação fica ao lado do texto enquanto você lê."
+msgid "Complete Plugin Documentation"
+msgstr "Documentação Completa do Plugin"
+
+#: src/admin/documentation.php:216
+msgid "This plugin holds the emails WordPress sends in a queue, sends them at the pace and through the SMTP accounts you choose, keeps a log you can search, and alerts you when the site sends more than usual."
+msgstr "Este plugin guarda numa fila os e-mails que o WordPress envia, envia-os no ritmo e pelas contas SMTP que você escolher, mantém um log pesquisável e avisa quando o site envia mais do que o normal."
+
+#: src/admin/documentation.php:216
+msgid "Free software under the AGPLv3 or later, made in Brazil: free of charge forever, with no paid edition, locked feature or subscription."
+msgstr "Software livre sob a licença AGPLv3 ou posterior, feito no Brasil: gratuito para sempre, sem versão paga, recurso bloqueado ou assinatura."
 
 #: src/admin/documentation.php:222
 msgid "Quick Navigation"

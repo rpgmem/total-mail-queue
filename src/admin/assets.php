@@ -177,7 +177,7 @@ final class Assets {
 	 */
 	public static function printBackToTop(): void {
 		echo '<a href="#tmq-top" class="tmq-back-to-top" title="' . esc_attr__( 'Back to top', 'total-mail-queue' ) . '">'
-			. Icons::tag( 'top' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::tag() is fixed markup.
+			. Icons::tag( 'chevron-up' ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::tag() is fixed markup.
 			. '<span class="screen-reader-text">' . esc_html__( 'Back to top', 'total-mail-queue' ) . '</span></a>';
 	}
 }

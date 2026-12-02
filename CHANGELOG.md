@@ -7,7 +7,19 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [3.3.0] (2026-11-08)
+## [3.3.1] (2026-12-02)
+
+### Changed
+
+- **The vendored html2text names its release** (#218). It lives in `lib/html2text-2.1.0/`, loaded from `HtmlPreview::HTML2TEXT_VERSION`, so a bump has to rename the folder; a test freezes what `lib/` holds. The library is unchanged.
+- **The admin screens follow Free Form Certificate's current layout** (#221). The tab menu is its own card and stays in view, cards are flat with 8 px corners, a list sits in one card, and Settings keeps Save in a side column; no outer box and no width cap. Every icon takes Free Form Certificate's name; the alert icon becomes its bell.
+- **The admin screens take Free Form Certificate's measures, icon names and documentation card** (#223). Icons, spacing and text size measure as FFC's, a tab or topic named like one of FFC's wears its icon, and the documentation opens with what the plugin is, who made it and its licence, the navigation on the right. Tested up to WordPress 7.1.5.
+
+### Security
+
+- **The `minimatch` override moves to `^11.0.10`** (#225). The lockfile resolved 11.0.5, inside the range of three high-severity advisories; it now resolves 11.0.10. A dev/CI dependency only: nothing changes in the zip.
+
+## [3.3.0] (2026-11-08) — `6fdcbaf`
 
 ### Added
 

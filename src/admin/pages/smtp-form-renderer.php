@@ -73,7 +73,7 @@ final class SmtpFormRenderer {
 		$form_title = $is_edit ? __( 'Edit SMTP Account', 'total-mail-queue' ) : __( 'Add SMTP Account', 'total-mail-queue' );
 
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'smtp', $form_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'send', $form_title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<form method="post" autocomplete="off" action="' . esc_url( admin_url( 'admin.php?page=wp_tmq_mail_queue-tab-smtp' ) ) . '">';
 		// Hidden decoy fields to absorb browser autofill (positioned off-screen via .tmq-autofill-decoy in admin.css).
 		echo '<div class="tmq-autofill-decoy" aria-hidden="true">';
@@ -295,7 +295,7 @@ final class SmtpFormRenderer {
 		Button::render(
 			array(
 				'label' => __( 'Cancel', 'total-mail-queue' ),
-				'icon'  => 'cross',
+				'icon'  => 'x',
 				'href'  => admin_url( 'admin.php?page=wp_tmq_mail_queue-tab-smtp' ),
 			)
 		);

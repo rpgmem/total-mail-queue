@@ -118,7 +118,7 @@ final class CronInfoPage {
 		);
 
 		echo '<div class="tmq-box tmq-settings-card">';
-		echo Icons::heading( 'cron', __( 'Queue worker', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		echo Icons::heading( 'clock', __( 'Queue worker', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 		echo '<table class="form-table" role="presentation"><tbody>';
 
 		$class = $states[ $state ][0];

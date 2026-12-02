@@ -74,7 +74,7 @@ final class PluginIdentityTest extends TestCase {
         $this->assertStringContainsString( 'Version 3, 19 November 2007', $licence, 'LICENSE is version 3.' );
 
         // The vendored html2text keeps its own MIT licence beside it.
-        $this->assertStringStartsWith( 'MIT License', (string) file_get_contents( self::ROOT . '/lib/html2text/LICENSE.md' ), 'lib/html2text stays MIT.' );
+        $this->assertStringStartsWith( 'MIT License', (string) file_get_contents( \TotalMailQueue\Support\HtmlPreview::html2textDir() . '/LICENSE.md' ), 'The vendored html2text stays MIT.' );
     }
 
     private function header( string $field ): string {

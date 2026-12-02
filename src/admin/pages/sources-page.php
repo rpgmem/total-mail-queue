@@ -38,8 +38,11 @@ final class SourcesPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only; the handlers verify their own nonces.
 		$edit_id = isset( $_GET['source-id'] ) ? (int) $_GET['source-id'] : 0;
 
-		echo '<div class="tmq-section">';
-		echo Icons::heading( 'sources', __( 'Sources', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
+		$editing = 'edit' === $action && $edit_id > 0 && Access::canManage();
+
+		// The list sits in one card; the edit form brings cards of its own.
+		echo '<div class="tmq-section' . ( $editing ? '' : ' tmq-box tmq-list-card' ) . '">';
+		echo Icons::heading( 'tag', __( 'Sources', 'total-mail-queue' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icons::heading() escapes the title and emits fixed markup.
 
 		self::renderModeNotice();
 
@@ -47,7 +50,7 @@ final class SourcesPage {
 		echo esc_html__( 'Every email passing through wp_mail() is tagged with a source — a stable identifier (key) plus a human-readable label and group. New sources are auto-detected and registered with delivery enabled. Disabling a source stores any further messages from it with the "Blocked by source" status and skips the actual send. System sources marked "always on" cannot be disabled (they protect the plugin\'s own monitoring email).', 'total-mail-queue' );
 		echo '</p>';
 
-		if ( 'edit' === $action && $edit_id > 0 && Access::canManage() ) {
+		if ( $editing ) {
 			SourcesEditRenderer::render( $edit_id );
 			echo '</div>';
 			return;
