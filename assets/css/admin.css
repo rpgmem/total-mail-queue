@@ -392,6 +392,12 @@ h1.tmq-title {
 	margin: 0 0 var(--tmq-gap);
 }
 
+/* A number sits inside a sentence ("Send max. 10 email(s) every 5 minutes"),
+   so it takes the width of a few digits, not of a line. */
+.tmq-admin input[type="number"] {
+	width: 5em;
+}
+
 /* A card's heading, as FFC's: 16px below it, 10px above its rule. */
 .tmq-box > h2:first-child {
 	margin: 0 0 16px;
@@ -549,19 +555,55 @@ span.tmq-status.tmq-status-alert {
 	width: 90px;
 }
 
-.tmq-admin .column-source_key {
-	width: 8%;
-}
-
-.tmq-admin .column-smtp_account_id,
+.tmq-admin .column-source_key,
 .tmq-admin .column-info {
-	width: 5%;
+	width: 10%;
 }
 
-.tmq-admin .column-recipient,
+.tmq-admin .column-smtp_account_id {
+	width: 9%;
+}
+
+.tmq-admin .column-recipient {
+	width: 12%;
+	overflow-wrap: break-word;
+}
+
 .tmq-admin .column-subject {
-	width: 11%;
+	width: 10%;
 	overflow-wrap: anywhere;
+}
+
+/* Sources: the numbers and the dates take what they need, so the label,
+   the key and the group get the rest instead of an equal share. */
+.tmq-admin .column-enabled {
+	width: 90px;
+}
+
+.tmq-admin .column-priority {
+	width: 60px;
+}
+
+.tmq-admin .column-total_count,
+.tmq-admin .column-last_seen_at {
+	width: 100px;
+}
+
+/* SMTP accounts: twelve short columns. Tighter cell padding lets them fit
+   the card on a laptop screen; on a narrower one the wrapper scrolls
+   sideways instead of cutting off Actions. */
+.tmq-smtp-table th,
+.tmq-smtp-table td {
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+/* A source key breaks after its colon or an underscore (the markup carries
+   a <wbr>), never inside a word, and the chip takes the table's text size. */
+.tmq-admin .wp-list-table td code {
+	font-size: 0.9em;
+	overflow-wrap: normal;
+	word-break: normal;
 }
 
 .tmq-admin .column-headers {

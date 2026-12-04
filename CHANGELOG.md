@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **The list tables wrap between words and SMTP Accounts fits its card** (#232). Log, Retention and Sources size their columns so a source key breaks after `:` or `_` and an address before `@`; SMTP Accounts no longer cuts off Actions, and number inputs are a few digits wide.
+
 ## [3.3.1] (2026-12-02) — `e5dbbe8`
 
 ### Changed
