@@ -8,6 +8,7 @@ use TotalMailQueue\Admin\Notices;
 use TotalMailQueue\Cron\AutoBlock;
 use TotalMailQueue\Cron\Diagnostics;
 use TotalMailQueue\Cron\Scheduler;
+use TotalMailQueue\Queue\QueueRepository;
 
 /**
  * The global admin notices: last error, stalled worker, the MailPoet
@@ -112,6 +113,63 @@ final class NoticesTest extends FunctionalTestCase {
         $html = $this->render();
         self::assertStringContainsString( 'MailPoet', $html );
         self::assertStringContainsString( 'page=wp_tmq_mail_queue-tab-docs#', $html );
+    }
+
+    /**
+     * Every SQL statement the callback sends, in order.
+     *
+     * @return list<string>
+     */
+    private function queriesDuring( callable $callback ): array {
+        $queries = array();
+        $spy     = static function ( $sql ) use ( &$queries ) {
+            $queries[] = (string) $sql;
+            return $sql;
+        };
+        add_filter( 'query', $spy );
+        try {
+            $callback();
+        } finally {
+            remove_filter( 'query', $spy );
+        }
+        return $queries;
+    }
+
+    public function test_the_last_log_row_is_one_row_of_two_columns(): void {
+        $this->insertQueueItem( array( 'status' => 'error', 'info' => 'Older' ) );
+        $this->insertQueueItem( array( 'status' => 'sent', 'info' => 'Newest', 'message' => str_repeat( 'x', 5000 ) ) );
+        $this->insertQueueItem( array( 'status' => 'queue', 'info' => 'Waiting' ) );
+
+        $row     = null;
+        $queries = $this->queriesDuring(
+            static function () use ( &$row ) {
+                $row = QueueRepository::lastLogRow();
+            }
+        );
+
+        self::assertSame( array( 'status' => 'sent', 'info' => 'Newest' ), $row, 'The newest processed row, with only the two columns the notice reads.' );
+        $select = implode( "\n", array_filter( $queries, static fn( $sql ) => str_contains( $sql, 'total_mail_queue' ) ) );
+        self::assertStringContainsString( 'LIMIT 1', $select, 'This runs on every admin screen: one row, never the whole log (#234).' );
+        self::assertStringNotContainsString( 'SELECT *', $select );
+    }
+
+    public function test_the_last_log_row_is_null_on_an_empty_log(): void {
+        $this->insertQueueItem( array( 'status' => 'queue' ) );
+
+        self::assertNull( QueueRepository::lastLogRow() );
+    }
+
+    public function test_a_recent_send_skips_the_queue_count(): void {
+        $this->insertQueueItem( array( 'status' => 'queue' ) );
+        update_option( Diagnostics::LAST_SEND_OPTION, wp_date( 'Y-m-d H:i:s', time() - 5 * MINUTE_IN_SECONDS ) );
+
+        $queries = $this->queriesDuring(
+            function () {
+                $this->render();
+            }
+        );
+
+        self::assertSame( array(), array_values( array_filter( $queries, static fn( $sql ) => str_contains( $sql, 'COUNT(*)' ) ) ), 'The stall check counts the queue only once delivery has gone quiet (#234).' );
     }
 
     public function test_register_hooks_admin_notices(): void {
