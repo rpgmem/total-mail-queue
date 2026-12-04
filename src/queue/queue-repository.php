@@ -321,17 +321,25 @@ final class QueueRepository {
 	}
 
 	/**
-	 * The most recent non-pending row (sent / error / alert / blocked), or
-	 * null when the log is empty. Backs the "WordPress can't send email"
-	 * admin notice.
+	 * The status and info of the most recent non-pending row (sent / error /
+	 * alert / blocked), or null when the log is empty. Backs the "WordPress
+	 * can't send email" admin notice, which runs on every admin screen, so it
+	 * reads one row and two columns (#234): without the limit `$wpdb` held the
+	 * whole log, bodies included, in memory to return the first row.
 	 *
-	 * @return array<string,mixed>|null
+	 * @return array{status: string, info: string}|null
 	 */
 	public static function lastLogRow(): ?array {
 		global $wpdb;
 		$table = Schema::queueTable();
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, name from Schema; values go through prepare()
-		$row = $wpdb->get_row( "SELECT * FROM `$table` WHERE `status` != 'queue' AND `status` != 'high' ORDER BY `id` DESC", ARRAY_A );
-		return is_array( $row ) ? $row : null;
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, name from Schema; no value is interpolated
+		$row = $wpdb->get_row( "SELECT `status`, `info` FROM `$table` WHERE `status` != 'queue' AND `status` != 'high' ORDER BY `id` DESC LIMIT 1", ARRAY_A );
+		if ( ! is_array( $row ) ) {
+			return null;
+		}
+		return array(
+			'status' => (string) ( $row['status'] ?? '' ),
+			'info'   => (string) ( $row['info'] ?? '' ),
+		);
 	}
 }
