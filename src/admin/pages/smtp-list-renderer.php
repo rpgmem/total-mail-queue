@@ -64,7 +64,7 @@ final class SmtpListRenderer {
 			return;
 		}
 
-		echo '<table class="widefat striped">';
+		echo '<div class="tmq-table-scroll"><table class="widefat striped tmq-smtp-table">';
 		echo '<thead>';
 		echo '<tr>';
 		echo '<th>' . esc_html__( 'ID', 'total-mail-queue' ) . '</th>';
@@ -88,7 +88,7 @@ final class SmtpListRenderer {
 		}
 
 		echo '</tbody>';
-		echo '</table>';
+		echo '</table></div>';
 		echo '</div>';
 	}
 

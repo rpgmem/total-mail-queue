@@ -270,6 +270,10 @@ final class LogTable extends WP_List_Table {
 			case 'info':
 				return self::renderInfoColumn( $item );
 			case 'recipient':
+				// An address breaks before its @, never inside the name.
+				$decoded = Serializer::decode( $item['recipient'] );
+				$text    = is_array( $decoded ) ? esc_html( implode( ', ', $decoded ) ) : esc_html( $decoded );
+				return str_replace( '@', '<wbr>@', $text );
 			case 'headers':
 				$decoded = Serializer::decode( $item[ $column_name ] );
 				return is_array( $decoded ) ? esc_html( implode( ',', $decoded ) ) : esc_html( $decoded );
@@ -378,7 +382,7 @@ final class LogTable extends WP_List_Table {
 			return '<span class="description">—</span>';
 		}
 		$url = admin_url( 'admin.php?page=wp_tmq_mail_queue-tab-log&source_filter=' . rawurlencode( $key ) );
-		return '<a href="' . esc_url( $url ) . '" title="' . esc_attr__( 'Filter the log by this source', 'total-mail-queue' ) . '"><code>' . esc_html( $key ) . '</code></a>';
+		return '<a href="' . esc_url( $url ) . '" title="' . esc_attr__( 'Filter the log by this source', 'total-mail-queue' ) . '"><code>' . str_replace( array( ':', '_' ), array( ':<wbr>', '_<wbr>' ), esc_html( $key ) ) . '</code></a>';
 	}
 
 	/**
