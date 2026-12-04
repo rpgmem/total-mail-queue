@@ -47,3 +47,13 @@ tests_add_filter( 'muplugins_loaded', static function () use ( $project_root ): 
 } );
 
 require $tests_dir . '/includes/bootstrap.php';
+
+// WordPress sends through the PHPMailer it bundles, as a set of three classes.
+// Composer's dev copy of phpmailer/phpmailer is for the unit and integration
+// suites; loaded here by the autoloader it would supply whichever class
+// WordPress had not loaded yet, beside WordPress's own, and two versions of
+// the library do not mix (PHPMailer 7.4 moved a constant SMTP reads). Load
+// WordPress's set first, so the functional suite runs what a site runs.
+require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
+require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
+require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
