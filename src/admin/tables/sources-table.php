@@ -181,7 +181,7 @@ final class SourcesTable extends WP_List_Table {
 			case 'label':
 				return self::renderLabelColumn( $item );
 			case 'source_key':
-				return '<code>' . esc_html( (string) $item['source_key'] ) . '</code>';
+				return '<code>' . str_replace( array( ':', '_' ), array( ':<wbr>', '_<wbr>' ), esc_html( (string) $item['source_key'] ) ) . '</code>';
 			case 'group_label':
 				return self::renderGroupColumn( $item );
 			case 'priority':

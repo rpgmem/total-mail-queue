@@ -2,7 +2,7 @@
 Tags: email, mail, queue, email log, wp_mail
 Requires at least: 6.8
 Tested up to: 7.1.5
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 Requires PHP: 8.3
 License: AGPLv3 or later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -131,5 +131,5 @@ Every release, with what changed and why, is in [CHANGELOG.md](https://github.co
 
 == Upgrade Notice ==
 
-= 3.3.1 =
-The admin screens follow Free Form Certificate's current layout and measures: the tab menu is its own card, cards are flat, and the documentation opens with what the plugin is. Nothing changes in how mail is queued or sent. Details in CHANGELOG.md.
+= 3.3.2 =
+Admin screens no longer read the whole mail log for the last-error notice, and the list tables wrap between words with SMTP Accounts fitting its card. Nothing changes in how mail is queued or sent. Details in CHANGELOG.md.

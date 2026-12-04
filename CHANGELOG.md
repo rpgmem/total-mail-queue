@@ -7,7 +7,15 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [3.3.1] (2026-12-02)
+## [3.3.2] (2026-12-04)
+
+### Fixed
+
+- **The list tables wrap between words and SMTP Accounts fits its card** (#232). Log, Retention and Sources size their columns so a source key breaks after `:` or `_` and an address before `@`; SMTP Accounts no longer cuts off Actions, and number inputs are a few digits wide.
+- **Admin screens no longer read the whole mail log for the last-error notice** (#234). The notice reads one row and two columns instead of every processed email, bodies included, and the stalled-worker check counts the queue only once delivery has been quiet for two hours.
+
+
+## [3.3.1] (2026-12-02) — `e5dbbe8`
 
 ### Changed
 

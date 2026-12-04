@@ -187,13 +187,19 @@ final class Notices {
 			return;
 		}
 
+		$now       = time();
+		$last_send = Diagnostics::lastSendTimestamp();
+		// The count only matters once delivery has gone quiet, and this runs
+		// on every admin screen: a site that sent recently skips the query
+		// (#234). A zero count reads as "not stalled", as the check would.
+		$pending = ( $last_send > 0 && ( $now - $last_send ) > self::STALE_AFTER ) ? QueueRepository::pendingCount() : 0;
 		$next    = wp_next_scheduled( Scheduler::HOOK );
 		$stalled = self::isWorkerStalled(
-			time(),
-			QueueRepository::pendingCount(),
+			$now,
+			$pending,
 			false === $next ? null : (int) $next,
 			(int) $options['queue_interval'],
-			Diagnostics::lastSendTimestamp()
+			$last_send
 		);
 		if ( ! $stalled ) {
 			return;
