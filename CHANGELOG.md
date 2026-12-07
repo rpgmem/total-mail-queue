@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- **`glob` is forced to `^14.0.6` under `clean-css-cli`** (#241). Its latest release still pulls glob 7.2.3, which carries a Dependabot alert; an override scoped to it resolves 14.0.8. A dev/CI dependency only: nothing changes in the zip.
+
 ## [3.3.2] (2026-12-04) — `2730db0`
 
 ### Fixed
