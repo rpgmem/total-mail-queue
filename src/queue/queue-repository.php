@@ -104,6 +104,38 @@ final class QueueRepository {
 	}
 
 	/**
+	 * Claim a waiting row for one send (#258): one statement that changes the
+	 * row only while it is still waiting and no live claim holds it, so of two
+	 * batches that picked the same row exactly one goes on to send it.
+	 *
+	 * @param int $id    Row id.
+	 * @param int $until Unix time the claim lapses, so a row left by a process
+	 *                   that died is sent again.
+	 * @param int $now   The current Unix time.
+	 * @return bool Whether this call claimed the row.
+	 */
+	public static function claim( int $id, int $until, int $now ): bool {
+		global $wpdb;
+		$table = Schema::queueTable();
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, name from Schema; values go through prepare()
+		$wpdb->query( $wpdb->prepare( "UPDATE `$table` SET `claimed_until` = %d WHERE `id` = %d AND ( `status` = 'queue' OR `status` = 'high' ) AND `claimed_until` <= %d", $until, $id, $now ) );
+		return 1 === (int) $wpdb->rows_affected;
+	}
+
+	/**
+	 * Drop a row's send claim, so a row that goes back to the queue after a
+	 * failure is retried by the next batch rather than after the claim lapses.
+	 *
+	 * @param int $id Row id.
+	 */
+	public static function unclaim( int $id ): void {
+		global $wpdb;
+		$table = Schema::queueTable();
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table, name from Schema; values go through prepare()
+		$wpdb->query( $wpdb->prepare( "UPDATE `$table` SET `claimed_until` = 0 WHERE `id` = %d", $id ) );
+	}
+
+	/**
 	 * Whether an `alert` row was already inserted in the last 6 hours.
 	 *
 	 * Used to throttle the queue-overflow alert.

@@ -46,9 +46,10 @@ final class Schema {
 	 * `develop` keeps the released version for a whole batch, so a column
 	 * gated on the version alone would not reach the testes site until the
 	 * release ({@see Migrator::maybeMigrate()}). 2: the Microsoft 365 sign-in
-	 * columns of the SMTP table (#186).
+	 * columns of the SMTP table (#186). 4: the queue's `claimed_until`, the
+	 * per-row send claim (#258).
 	 */
-	public const REVISION = 3;
+	public const REVISION = 4;
 
 	/**
 	 * Apply the schema via `dbDelta()`.
@@ -79,6 +80,7 @@ final class Schema {
 		smtp_account_id mediumint(9) DEFAULT 0 NOT NULL,
 		source_key varchar(120) DEFAULT '' NOT NULL,
 		priority smallint(5) DEFAULT 50 NOT NULL,
+		claimed_until int(10) unsigned DEFAULT 0 NOT NULL,
 		PRIMARY KEY  (id),
 		KEY idx_status_retry (status, retry_count, id),
 		KEY idx_status_priority (status, priority, retry_count, id),

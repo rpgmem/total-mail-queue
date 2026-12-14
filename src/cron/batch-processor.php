@@ -58,6 +58,14 @@ final class BatchProcessor {
 	private static bool $is_draining = false;
 
 	/**
+	 * Shortest time a row's send claim lasts, in seconds (#258). It outlives
+	 * any send the SMTP timeout lets finish, so a slow send is never picked up
+	 * by a later batch; a row left by a process that died waits this long
+	 * before it is sent again.
+	 */
+	private const CLAIM_SECONDS = 900;
+
+	/**
 	 * Reset the in-process re-entrancy guard. Tests call this between cases;
 	 * production code never does.
 	 *
@@ -174,7 +182,8 @@ final class BatchProcessor {
 	 * Send one queued email. Returns 'smtp_unavailable' to signal the caller
 	 * to abort the rest of the batch (smtp-only mode without an account),
 	 * 'sent' on success, 'failed' on failure, or 'skipped' when the row
-	 * disappeared between the SELECT and now.
+	 * disappeared, was sent, or is being sent by another batch since the
+	 * SELECT (#258).
 	 *
 	 * @param int                       $mail_id       Row id.
 	 * @param array<string,mixed>       $options       Plugin options snapshot.
@@ -183,6 +192,27 @@ final class BatchProcessor {
 	 * @return string Loop control token.
 	 */
 	private static function sendOne( int $mail_id, array $options, array &$smtp_accounts, Diagnostics $diag ): string {
+		$now = time();
+		if ( ! QueueRepository::claim( $mail_id, $now + max( (int) $options['cron_lock_ttl'], self::CLAIM_SECONDS ), $now ) ) {
+			return 'skipped';
+		}
+		try {
+			return self::sendClaimed( $mail_id, $options, $smtp_accounts, $diag );
+		} finally {
+			QueueRepository::unclaim( $mail_id );
+		}
+	}
+
+	/**
+	 * Send one row this batch has claimed; see {@see sendOne()}.
+	 *
+	 * @param int                       $mail_id       Row id.
+	 * @param array<string,mixed>       $options       Plugin options snapshot.
+	 * @param list<array<string,mixed>> $smtp_accounts Snapshot of available SMTP accounts.
+	 * @param Diagnostics               $diag          Diagnostics accumulator.
+	 * @return string Loop control token.
+	 */
+	private static function sendClaimed( int $mail_id, array $options, array &$smtp_accounts, Diagnostics $diag ): string {
 		$item = QueueRepository::findById( $mail_id );
 		if ( null === $item ) {
 			return 'skipped';

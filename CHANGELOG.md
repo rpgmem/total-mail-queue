@@ -14,6 +14,7 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - **The release zip carries only the plugin** (#256). `SECURITY.md` no longer ships, as in Free Form Certificate, and `DistributionRootTest` holds the zip's root to a list, so a file committed at the root fails until it is listed or excluded.
+- **Two batches at the same moment no longer send an email twice** (#258). The cron lock is taken in one statement, so only one of two simultaneous claimers wins, and each email is claimed before it is sent, so a batch never sends one another batch is already sending.
 
 ## [3.3.3] (2026-12-12) — `8f47f19`
 
