@@ -11,6 +11,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 - **The stylesheets are held to Free Form Certificate's guards** (#254). `CssNamespaceAnchorTest`, `CssTokenReferenceTest`, `DarkModeCssTest` and `InlineStyleTest` replace `ColorTokensTest`, the screenshot viewer's colours become tokens, and CI runs every suite in reverse order.
 
+### Fixed
+
+- **The release zip carries only the plugin** (#256). `SECURITY.md` no longer ships, as in Free Form Certificate, and `DistributionRootTest` holds the zip's root to a list, so a file committed at the root fails until it is listed or excluded.
+
 ## [3.3.3] (2026-12-12) — `8f47f19`
 
 ### Security
