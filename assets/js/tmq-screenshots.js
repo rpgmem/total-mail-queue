@@ -257,7 +257,7 @@
 		if ( event.target.setPointerCapture ) {
 			try {
 				event.target.setPointerCapture( event.pointerId );
-			} catch ( e ) {
+			} catch {
 				// The pointer is no longer active (it lifted already): the gesture works without capture.
 			}
 		}
