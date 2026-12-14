@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
  * If you add a new class and forget the kebab-case file name (e.g.
  * `WooCommerceTokens` → `woo-commerce-tokens.php`), this test fires.
  */
-final class AutoloaderConsistencyTest extends TestCase {
+final class AutoloaderTest extends TestCase {
 
 	/**
 	 * Mirror of the regex + path computation in total-mail-queue.php
