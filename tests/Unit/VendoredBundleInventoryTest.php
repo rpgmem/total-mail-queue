@@ -17,7 +17,7 @@ use TotalMailQueue\Support\HtmlPreview;
  *
  * @covers \TotalMailQueue\Support\HtmlPreview
  */
-final class VendoredLibInventoryTest extends TestCase {
+final class VendoredBundleInventoryTest extends TestCase {
 
     private const ROOT = __DIR__ . '/../..';
 
