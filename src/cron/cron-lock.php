@@ -23,9 +23,12 @@ namespace TotalMailQueue\Cron;
  * This version stores `<token>|<expires>` in an option instead, so the lock
  * carries a wall-clock deadline:
  *
- * - {@see acquire()} claims it only when no live (unexpired) holder exists,
- *   confirming the win with a cache-bypassing read so two simultaneous
- *   claimers can't both proceed.
+ * - {@see acquire()} claims it in one statement: an `INSERT` that the unique
+ *   option name refuses when the lock exists, or an `UPDATE` that matches
+ *   only the expired value it read. Exactly one of two simultaneous claimers
+ *   changes the row, so only one proceeds (#258). Writing and then reading the
+ *   value back did not serialise them: a claimer that read before the first
+ *   one wrote could still write and read its own token after it.
  * - {@see keepalive()} is called once per drained row: it extends the
  *   deadline while the batch is making progress, and reports the lock lost
  *   when a newer batch has taken over. A hung send stops calling it, so the
@@ -78,19 +81,21 @@ final class CronLock {
 		// Clean up a leftover transient lock written by very old versions.
 		delete_transient( self::OPTION );
 
-		$current = self::read();
-		if ( null !== $current && $current['expires'] > $now ) {
-			return false;
-		}
-
 		$token   = uniqid( 'tmq', true );
 		$expires = $now + $ttl;
-		update_option( self::OPTION, $token . '|' . $expires, false );
+		$value   = $token . '|' . $expires;
 
-		// Confirm the claim with a cache-bypassing read: if a second process
-		// wrote after us, its token is the one now stored and we back off.
-		$confirmed = self::read();
-		if ( null === $confirmed || $confirmed['token'] !== $token ) {
+		$current = self::raw();
+		if ( null === $current ) {
+			$won = self::insert( $value );
+		} else {
+			$parsed = self::parse( $current );
+			if ( null !== $parsed && $parsed['expires'] > $now ) {
+				return false;
+			}
+			$won = self::replace( $current, $value );
+		}
+		if ( ! $won ) {
 			return false;
 		}
 
@@ -122,17 +127,16 @@ final class CronLock {
 			return true;
 		}
 
-		// Back half of the window (or past it): a matching token means no one
-		// took over, so extend; a different/absent token means we lost it.
-		$current = self::read();
-		if ( null === $current || $current['token'] !== self::$token ) {
+		// Back half of the window (or past it): extend only while the stored
+		// value is still exactly ours; anything else means we lost it.
+		$expires = $now + $ttl;
+		if ( ! self::replace( self::$token . '|' . self::$expires, self::$token . '|' . $expires ) ) {
 			self::$token   = '';
 			self::$expires = 0;
 			return false;
 		}
 
-		self::$expires = $now + $ttl;
-		update_option( self::OPTION, self::$token . '|' . self::$expires, false );
+		self::$expires = $expires;
 		return true;
 	}
 
@@ -145,10 +149,10 @@ final class CronLock {
 		if ( '' === self::$token ) {
 			return;
 		}
-		$current = self::read();
-		if ( null !== $current && $current['token'] === self::$token ) {
-			delete_option( self::OPTION );
-		}
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- deletes the lock only while it is still ours, in one statement; the options cache is cleared below
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", self::OPTION, self::$token . '|' . self::$expires ) );
+		self::forget();
 		self::$token   = '';
 		self::$expires = 0;
 	}
@@ -165,16 +169,26 @@ final class CronLock {
 	}
 
 	/**
-	 * Read the lock value straight from the options table, bypassing the
-	 * per-request options cache so cross-process visibility is immediate.
+	 * The stored lock value, read past the options cache so another process's
+	 * claim is visible at once.
 	 *
-	 * @return array{token:string,expires:int}|null Parsed lock, or null when unset/malformed.
+	 * @return string|null The raw value, or null when there is no lock row.
 	 */
-	private static function read(): ?array {
+	private static function raw(): ?string {
 		global $wpdb;
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- reads past the options cache, which would hide a lock another process just took
-		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM $wpdb->options WHERE option_name = %s", self::OPTION ) );
-		if ( ! is_string( $raw ) || false === strpos( $raw, '|' ) ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- reads past the options cache, which would hide a lock another process just took
+		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION ) );
+		return is_string( $raw ) ? $raw : null;
+	}
+
+	/**
+	 * Parse a stored `<token>|<expires>` value.
+	 *
+	 * @param string $raw The stored value.
+	 * @return array{token:string,expires:int}|null Parsed lock, or null when malformed.
+	 */
+	private static function parse( string $raw ): ?array {
+		if ( false === strpos( $raw, '|' ) ) {
 			return null;
 		}
 		list( $token, $expires ) = explode( '|', $raw, 2 );
@@ -182,5 +196,49 @@ final class CronLock {
 			'token'   => $token,
 			'expires' => (int) $expires,
 		);
+	}
+
+	/**
+	 * Create the lock row; the unique option name refuses a second one.
+	 *
+	 * @param string $value The value to store.
+	 * @return bool Whether this call created it.
+	 */
+	private static function insert( string $value ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- an INSERT the unique option name refuses is the atomic claim; add_option() overwrites on a duplicate key
+		$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')", self::OPTION, $value ) );
+		$won = 1 === (int) $wpdb->rows_affected;
+		self::forget();
+		return $won;
+	}
+
+	/**
+	 * Swap the lock value only while it still holds the value expected.
+	 *
+	 * @param string $expected The value read or written before.
+	 * @param string $value    The value to store.
+	 * @return bool Whether this call changed it.
+	 */
+	private static function replace( string $expected, string $value ): bool {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a compare-and-swap in one statement is the atomic claim; the options cache is cleared below
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $value, self::OPTION, $expected ) );
+		$won = 1 === (int) $wpdb->rows_affected;
+		self::forget();
+		return $won;
+	}
+
+	/**
+	 * Drop the option from the object cache, so get_option() reads what the
+	 * statements above wrote.
+	 */
+	private static function forget(): void {
+		wp_cache_delete( self::OPTION, 'options' );
+		$missing = wp_cache_get( 'notoptions', 'options' );
+		if ( is_array( $missing ) && isset( $missing[ self::OPTION ] ) ) {
+			unset( $missing[ self::OPTION ] );
+			wp_cache_set( 'notoptions', $missing, 'options' );
+		}
 	}
 }
