@@ -19,7 +19,7 @@ namespace TotalMailQueue\Admin;
  * picks, tests or navigates, `create` adds something, `caution` recomputes or
  * switches something off without losing data, `danger` deletes, empties or
  * replaces. The stylesheet draws each one from `--tmq-*` tokens, so it
- * follows the dark theme and `ColorTokensTest` measures it in both.
+ * follows the dark theme and `DarkModeCssTest` measures it in both.
  *
  * Every button carries an icon from {@see Icons::PATHS}, as the
  * `tmq-icon-<name>` class on the button itself; the stylesheet paints it in
