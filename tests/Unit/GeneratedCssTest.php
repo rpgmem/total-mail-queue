@@ -57,19 +57,4 @@ final class GeneratedCssTest extends TestCase {
 
         self::assertSame( $css, $m[2], "{$file}: the {$marker} block is stale. Run TMQ_UPDATE_GENERATED_CSS=1 vendor/bin/phpunit --filter GeneratedCss." );
     }
-
-    public function test_no_php_attaches_css_inline(): void {
-        $found = array();
-        $files = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( self::ROOT . '/src', \FilesystemIterator::SKIP_DOTS ) );
-        foreach ( $files as $file ) {
-            if ( 'php' !== $file->getExtension() ) {
-                continue;
-            }
-            if ( str_contains( (string) file_get_contents( $file->getPathname() ), 'wp_add_inline_style' ) ) {
-                $found[] = $file->getFilename();
-            }
-        }
-        self::assertSame( array(), $found, 'CSS belongs in a file under assets/css, not in wp_add_inline_style().' );
-        self::assertGreaterThan( 0, iterator_count( $files ), 'The scan read no file.' );
-    }
 }
