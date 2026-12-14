@@ -99,10 +99,11 @@ These run in CI on every PR and on pushes to `main` and `develop`:
 
 **A test is seen to fail before it is trusted.** A new test is checked against the code it covers: break that line (drop the guard, flip the comparison, change the constant), run the test and see it fail, then restore the code and see it pass. The PR's Tests section says what was broken and which test caught it. When a change touches existing code, break the changed lines the same way, and a test that stays green is fixed in the same PR; the rest of the suite is not rewritten for its own sake. Two judgements keep this honest: a change that alters no behaviour (an equivalent mutant) is not a gap, and a value is pinned as a literal only when the number is a decision someone made (a 5-minute window, a 25-second timeout), never to freeze an incidental one.
 
-Three guards in the unit suite hold what nothing else reads:
+Guards in the unit suite hold what nothing else reads:
 - `PluginIdentityTest`: the version (header, `Plugin::VERSION`, `Stable tag`, a dated CHANGELOG section) and the PHP and WordPress floors (header, `readme.txt`, `composer.json`, the PHPCS `testVersion` and `minimum_wp_version`) agree.
 - `ReadmeUpgradeNoticeTest`: the Upgrade Notice holds one entry, for the `Stable tag` version, in at most 300 characters, pointing at `CHANGELOG.md`, and the updater's own parser reads the same text. Rewrite it in every release PR.
 - `SuppressionTest`: every `phpcs:ignore` / `phpcs:disable` names its sniffs and gives a reason of at least 15 characters after `--`, and every `@phpstan-ignore` names an identifier and a reason; the `-line` forms are refused. A reason says why this line is safe ("the plugin's own table, name from Schema"), never "same".
+- `DistributionRootTest`: the root entries that survive `.distignore` are exactly the listed ones, and `bin/build-release-zip.sh` stages the zip outside the checkout; a new root file is either listed or excluded.
 
 **A test that reads the clock must not assume a fixed offset from code that snaps to a boundary.** The scheduler and `SmtpRepository` defer a capped account to the next local midnight, so "now + the cadence" fails in the last minutes of the day (#146), and a midnight read once before the call fails when the clock crosses it during the test. `FunctionalTestCase::nextLocalMidnight()` is read before and after the call, and either answer is accepted. The audit of every clock-reading test is in #151; re-run it when a new boundary appears (a month, a quota window).
 
