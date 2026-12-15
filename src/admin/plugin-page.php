@@ -113,7 +113,7 @@ final class PluginPage {
 	 * The one list both the menu registration and the tab column read, so the
 	 * two cannot disagree.
 	 *
-	 * @return array<string,string>
+	 * @return array<non-falsy-string,string>
 	 */
 	public static function tabs(): array {
 		return array(
@@ -131,7 +131,7 @@ final class PluginPage {
 	/**
 	 * The tabs the current user may open, in the same order.
 	 *
-	 * @return array<string,string>
+	 * @return array<non-falsy-string,string>
 	 */
 	public static function visibleTabs(): array {
 		return array_filter(

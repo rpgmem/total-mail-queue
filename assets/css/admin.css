@@ -13,8 +13,9 @@
  * it repaints in dark mode (forms, list tables, notices, buttons) is never a
  * core screen's.
  *
- * `ColorTokensTest` fails on a colour literal outside the two token blocks and
- * measures every text/background pair below against WCAG AA in both themes.
+ * `CssTokenReferenceTest` fails on a colour literal outside a custom property,
+ * and `DarkModeCssTest` measures every text/background pair below against
+ * WCAG AA in both themes.
  */
 
 /* ==========================================================================
