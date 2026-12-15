@@ -7,6 +7,8 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [3.3.4] (2026-12-15)
+
 ### Changed
 
 - **The stylesheets are held to Free Form Certificate's guards** (#254). `CssNamespaceAnchorTest`, `CssTokenReferenceTest`, `DarkModeCssTest` and `InlineStyleTest` replace `ColorTokensTest`, the screenshot viewer's colours become tokens, and CI runs every suite in reverse order.
