@@ -13,19 +13,19 @@ use TotalMailQueue\Admin\SettingsApi;
  * Mode setting and the local field is shown disabled, still posting the value
  * stored here (#164). Without it, the local setting decides, as before.
  *
- * FFC is detected by its `FFC_VERSION` constant, and a constant cannot be
- * undefined, so each test runs in its own process.
+ * FFC's presence is the `wp_tmq_ffc_active` filter here, so both cases run
+ * in one process.
  *
  * @covers \TotalMailQueue\Admin\Assets
  * @covers \TotalMailQueue\Admin\SettingsApi
- *
- * @runTestsInSeparateProcesses
- * @preserveGlobalState disabled
  */
 final class FfcDarkModeTest extends IntegrationTestCase {
 
     /** @var array<string,mixed>|false */
     private $ffc = false;
+
+    /** What `wp_tmq_ffc_active` answers. */
+    private bool $ffcActive = false;
 
     protected function setUp(): void {
         parent::setUp();
@@ -39,6 +39,9 @@ final class FfcDarkModeTest extends IntegrationTestCase {
             }
             return $default;
         } );
+        Functions\when( 'apply_filters' )->alias(
+            fn ( $tag, $value ) => 'wp_tmq_ffc_active' === $tag ? $this->ffcActive : $value
+        );
         Functions\when( 'selected' )->alias(
             static function ( $a, $b, bool $display = true ): string {
                 return (string) $a === (string) $b ? ' selected="selected"' : '';
@@ -64,7 +67,7 @@ final class FfcDarkModeTest extends IntegrationTestCase {
     }
 
     public function test_with_ffc_its_setting_decides(): void {
-        define( 'FFC_VERSION', '6.41.0' );
+        $this->ffcActive = true;
         $this->ffc = array( 'dark_mode' => 'on' );
 
         self::assertTrue( Assets::ffcControlsDarkMode() );
@@ -72,7 +75,7 @@ final class FfcDarkModeTest extends IntegrationTestCase {
     }
 
     public function test_with_ffc_an_unsaved_or_unknown_setting_reads_as_off(): void {
-        define( 'FFC_VERSION', '6.41.0' );
+        $this->ffcActive = true;
 
         self::assertSame( 'off', Assets::darkMode(), 'FFC never saved: its own default.' );
 
@@ -81,7 +84,7 @@ final class FfcDarkModeTest extends IntegrationTestCase {
     }
 
     public function test_with_ffc_the_field_is_disabled_with_the_note_and_keeps_the_local_value(): void {
-        define( 'FFC_VERSION', '6.41.0' );
+        $this->ffcActive = true;
         $this->ffc = array( 'dark_mode' => 'on' );
 
         $html = $this->field();

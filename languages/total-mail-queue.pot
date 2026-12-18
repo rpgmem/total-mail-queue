@@ -3639,3 +3639,7 @@ msgid "Secret expires in %d day"
 msgid_plural "Secret expires in %d days"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/admin/docs/developers.php:72
+msgid "Free Form Certificate counts as active while it is loaded; wp_tmq_ffc_active can answer otherwise, which decides who sets the Dark Mode."
+msgstr ""

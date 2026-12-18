@@ -126,10 +126,11 @@ final class Assets {
 	/**
 	 * Whether Free Form Certificate decides the theme. When it is active its
 	 * Dark Mode setting wins, so the two plugins' screens never disagree; the
-	 * check is at runtime, so neither plugin requires the other.
+	 * check is at runtime, so neither plugin requires the other, and
+	 * `wp_tmq_ffc_active` may answer it otherwise.
 	 */
 	public static function ffcControlsDarkMode(): bool {
-		return defined( 'FFC_VERSION' );
+		return (bool) apply_filters( 'wp_tmq_ffc_active', defined( 'FFC_VERSION' ) );
 	}
 
 	/**
