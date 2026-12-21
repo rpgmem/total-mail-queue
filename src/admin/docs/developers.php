@@ -69,5 +69,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3><?php esc_html_e( 'Updates', 'total-mail-queue' ); ?></h3>
 <p><?php esc_html_e( 'wp_tmq_github_updater_enabled returns false to stop the plugin from checking GitHub for updates; wp_tmq_github_updater_repo points the check at a fork.', 'total-mail-queue' ); ?></p>
 
+<p><?php esc_html_e( 'Free Form Certificate counts as active while it is loaded; wp_tmq_ffc_active can answer otherwise, which decides who sets the Dark Mode.', 'total-mail-queue' ); ?></p>
+
 <h3><?php esc_html_e( 'REST', 'total-mail-queue' ); ?></h3>
 <p><?php esc_html_e( 'GET /wp-json/tmq/v1/message/{id} returns one stored message for display. It is what the log uses to open a message, and it answers only users who can manage options.', 'total-mail-queue' ); ?></p>

@@ -7,7 +7,13 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [3.3.4] (2026-12-15)
+## [3.4.0] (2026-12-21)
+
+### Changed
+
+- **Free Form Certificate's presence can be answered by a filter** (#263). `wp_tmq_ffc_active` decides whether Free Form Certificate sets the Dark Mode, and follows whether that plugin is loaded; its tests check both cases in one process, so none runs in a process of its own.
+
+## [3.3.4] (2026-12-15) — `29a39c4`
 
 ### Changed
 

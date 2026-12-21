@@ -107,7 +107,7 @@ Guards in the unit suite hold what nothing else reads:
 
 **A test that reads the clock must not assume a fixed offset from code that snaps to a boundary.** The scheduler and `SmtpRepository` defer a capped account to the next local midnight, so "now + the cadence" fails in the last minutes of the day (#146), and a midnight read once before the call fails when the clock crosses it during the test. `FunctionalTestCase::nextLocalMidnight()` is read before and after the call, and either answer is accepted. The audit of every clock-reading test is in #151; re-run it when a new boundary appears (a month, a quota window).
 
-Locally:
+**The full suites run in CI, not locally.** Before a push, run the tests you touched (`--filter`), the guards the touched paths name, PHPStan and PHPCS on the touched files, and the JS tests and lints when a script or a sheet changed. CI runs every suite in its declared order and reversed, and gates the merge, so a whole local run adds minutes and no evidence; run one only to reproduce a failure CI reported, with the same command. The commands, locally:
 
 ```bash
 composer install && npm ci
