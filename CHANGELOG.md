@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **A demo in WordPress Playground** (#272). The README opens the latest release in the browser, with the queue, the log, SMTP accounts and sources filled by the screenshot seed; `docs/playground/blueprint.json` holds the recipe.
+
 ### Changed
 
 - **Contributors find the conventions, and more checks hold them** (#270). `CONTRIBUTING.md` and a Code of Conduct, a dependency review on every pull request, a weekly random-order test alarm, and two guards: no Portuguese comment or source string, and every test or CI credential starts with `fake-`.

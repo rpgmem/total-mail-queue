@@ -6,6 +6,8 @@ The complete reference ships inside the plugin, under **Total Mail Queue → Doc
 
 **Requires** WordPress 6.8 or later and PHP 8.3 or later · **License** AGPLv3 or later
 
+**Try it in your browser:** [open a demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/rpgmem/total-mail-queue/main/docs/playground/blueprint.json). It installs the latest release, fills the queue and the log with fictitious mail and signs you in as the administrator. Everything runs in your browser, nothing is really sent, and it is gone when you close the tab.
+
 ![Log](docs/screenshots/01-log.png)
 
 ## Queue and log
