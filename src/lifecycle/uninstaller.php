@@ -14,6 +14,7 @@ use TotalMailQueue\Cron\AutoBlock;
 use TotalMailQueue\Cron\CronLock;
 use TotalMailQueue\Database\Migrator;
 use TotalMailQueue\Database\Schema;
+use TotalMailQueue\Smtp\M365Token;
 use TotalMailQueue\Sources\WpVersionNotice;
 use TotalMailQueue\Support\Paths;
 use TotalMailQueue\Templates\Options as TemplateOptions;
@@ -49,6 +50,8 @@ final class Uninstaller {
 		delete_option( TemplateOptions::OPTION_NAME );
 		delete_option( WpVersionNotice::OPTION_NAME );
 		delete_site_transient( \TotalMailQueue\Update\GithubUpdater::CACHE_KEY );
+		// Cached Microsoft 365 access tokens: credentials, so none outlives the plugin.
+		M365Token::forgetAll();
 
 		// Tables.
 		Schema::drop();

@@ -158,6 +158,7 @@ The Documentation tab is `Admin\Documentation`: one partial per topic under `src
 - **Name the labels the screen shows.** A topic quotes a button or field by the label the plugin prints, so the translated topic and the translated screen agree.
 - **The old FAQ slug** (`PluginPage::TAB_FAQ`) stays registered and opens the documentation, so old links keep working. Notices link to the Troubleshooting topic.
 - **Every option the plugin writes is deleted on uninstall.** `UninstallFootprintTest` reads each `update_option()` under `src/` and fails when the uninstaller does not delete it.
+- **The `Fresh install (PHP 8.3)` job proves it against a real database** (#271). It activates the plugin into an empty WordPress on MariaDB, checks the three tables and that `dbDelta()` replays with no ALTER, seeds the site, plants what the seed cannot reach (an access-token transient, the updater's cache, an attachment), uninstalls, and fails on anything named `wp_tmq_`, `tmq_` or `total_mail_queue` that is left: option, transient, capability, user meta, event, table or uploads folder. `.github/scripts/fresh-install-check.php` holds the checks, and the plant phase is its positive control: the reader must see each kind before a zero means anything. Never run the uninstall against a symlinked checkout: it deletes the plugin's folder.
 
 ## Translations
 
