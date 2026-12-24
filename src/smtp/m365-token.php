@@ -53,6 +53,26 @@ final class M365Token {
 	private const EXPIRY_MARGIN = 120;
 
 	/**
+	 * Forget every cached access token. Called on uninstall (#271).
+	 *
+	 * A token's key hashes its account, so the cached ones cannot be named
+	 * from the settings that remain; they are found by prefix in the
+	 * options table and removed through the transient API, which also takes
+	 * their expiry rows. A site with a persistent object cache keeps its
+	 * transients there, where no prefix can be listed; those lapse with the
+	 * token's own lifetime, an hour at most.
+	 */
+	public static function forgetAll(): void {
+		global $wpdb;
+		$prefix = '_transient_' . self::CACHE_PREFIX;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- lists transients by prefix, which the transient API cannot; each is then deleted through the API
+		$names = (array) $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( $prefix ) . '%' ) );
+		foreach ( $names as $name ) {
+			delete_transient( substr( (string) $name, strlen( '_transient_' ) ) );
+		}
+	}
+
+	/**
 	 * Why the last token request in this process failed, or ''.
 	 *
 	 * @var string

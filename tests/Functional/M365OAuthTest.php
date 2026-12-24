@@ -116,7 +116,7 @@ final class M365OAuthTest extends FunctionalTestCase {
                     'auth_type'           => M365Token::AUTH_TYPE,
                     'oauth_tenant'        => self::TENANT,
                     'oauth_client_id'     => self::CLIENT,
-                    'oauth_client_secret' => Encryption::encrypt( 's3cr3t~' ),
+                    'oauth_client_secret' => Encryption::encrypt( 'fake-s3cr3t~' ),
                 ),
                 $data
             )
@@ -131,7 +131,7 @@ final class M365OAuthTest extends FunctionalTestCase {
     }
 
     public function test_a_token_is_requested_with_client_credentials_and_cached(): void {
-        $token = M365Token::fetch( self::TENANT, self::CLIENT, 's3cr3t~' );
+        $token = M365Token::fetch( self::TENANT, self::CLIENT, 'fake-s3cr3t~' );
 
         self::assertSame( 'tok-1', $token );
         self::assertCount( 1, $this->requests );
@@ -140,26 +140,26 @@ final class M365OAuthTest extends FunctionalTestCase {
             array(
                 'grant_type'    => 'client_credentials',
                 'client_id'     => self::CLIENT,
-                'client_secret' => 's3cr3t~',
+                'client_secret' => 'fake-s3cr3t~',
                 'scope'         => 'https://outlook.office365.com/.default',
             ),
             $this->requests[0]['body']
         );
 
         $this->answer = $this->tokenResponse( 'tok-2', 3599 );
-        self::assertSame( 'tok-1', M365Token::fetch( self::TENANT, self::CLIENT, 's3cr3t~' ), 'A batch asks Microsoft once.' );
+        self::assertSame( 'tok-1', M365Token::fetch( self::TENANT, self::CLIENT, 'fake-s3cr3t~' ), 'A batch asks Microsoft once.' );
         self::assertCount( 1, $this->requests );
 
-        self::assertSame( 'tok-2', M365Token::fetch( self::TENANT, self::CLIENT, 's3cr3t~', false ), 'Test Connection skips the cache.' );
+        self::assertSame( 'tok-2', M365Token::fetch( self::TENANT, self::CLIENT, 'fake-s3cr3t~', false ), 'Test Connection skips the cache.' );
         self::assertSame( 'tok-2', M365Token::fetch( self::TENANT, self::CLIENT, 'another' ), 'A new secret is a new cache entry.' );
         self::assertCount( 3, $this->requests );
     }
 
     public function test_the_cached_token_expires_before_microsofts(): void {
         $this->answer = $this->tokenResponse( 'tok-1', 3600 );
-        M365Token::fetch( self::TENANT, self::CLIENT, 's3cr3t~' );
+        M365Token::fetch( self::TENANT, self::CLIENT, 'fake-s3cr3t~' );
 
-        $key = '_transient_timeout_tmq_m365_token_' . md5( self::TENANT . '|' . self::CLIENT . '|' . hash( 'sha256', 's3cr3t~' ) );
+        $key = '_transient_timeout_tmq_m365_token_' . md5( self::TENANT . '|' . self::CLIENT . '|' . hash( 'sha256', 'fake-s3cr3t~' ) );
         $ttl = (int) get_option( $key ) - time();
         self::assertGreaterThanOrEqual( 3470, $ttl );
         self::assertLessThanOrEqual( 3480, $ttl );
@@ -215,7 +215,7 @@ final class M365OAuthTest extends FunctionalTestCase {
 
         self::assertSame( 'XOAUTH2', $mailer->AuthType );
         self::assertSame( "user=mailbox@contoso.test\001auth=Bearer tok-1\001\001", base64_decode( $mailer->getOAuth()->getOauth64() ) );
-        self::assertSame( 's3cr3t~', $this->requests[0]['body']['client_secret'], 'The stored secret is decrypted.' );
+        self::assertSame( 'fake-s3cr3t~', $this->requests[0]['body']['client_secret'], 'The stored secret is decrypted.' );
     }
 
     public function test_a_password_account_after_an_app_account_signs_in_with_its_password(): void {
@@ -258,7 +258,7 @@ final class M365OAuthTest extends FunctionalTestCase {
         self::assertStringContainsString( 'tmq-smtp-form tmq-auth-m365', $html );
         self::assertStringContainsString( 'value="' . self::TENANT . '"', $html );
         self::assertStringContainsString( 'value="' . self::CLIENT . '"', $html );
-        self::assertStringNotContainsString( 's3cr3t~', $html );
+        self::assertStringNotContainsString( 'fake-s3cr3t~', $html );
         self::assertStringNotContainsString( (string) $account['oauth_client_secret'], $html, 'The secret is never printed, not even encrypted.' );
         self::assertStringContainsString( 'placeholder="' . str_repeat( "\xE2\x80\xA2", 8 ) . '"', $html );
     }
@@ -277,7 +277,7 @@ final class M365OAuthTest extends FunctionalTestCase {
             'smtp_username'            => 'mailbox@contoso.test',
             'smtp_oauth_tenant'        => ' ' . self::TENANT . ' ',
             'smtp_oauth_client_id'     => self::CLIENT,
-            'smtp_oauth_client_secret' => 'a"b\'c~1',
+            'smtp_oauth_client_secret' => 'fake-a"b\'c~1',
             'smtp_enabled'             => '1',
         );
         $_POST = $post;
@@ -287,8 +287,8 @@ final class M365OAuthTest extends FunctionalTestCase {
         self::assertSame( 'm365', $row['auth_type'] );
         self::assertSame( self::TENANT, $row['oauth_tenant'] );
         self::assertSame( self::CLIENT, $row['oauth_client_id'] );
-        self::assertNotSame( 'a"b\'c~1', $row['oauth_client_secret'] );
-        self::assertSame( 'a"b\'c~1', Encryption::decrypt( (string) $row['oauth_client_secret'] ) );
+        self::assertNotSame( 'fake-a"b\'c~1', $row['oauth_client_secret'] );
+        self::assertSame( 'fake-a"b\'c~1', Encryption::decrypt( (string) $row['oauth_client_secret'] ) );
 
         $_POST = array_merge(
             $post,
@@ -301,7 +301,7 @@ final class M365OAuthTest extends FunctionalTestCase {
         $this->render();
 
         $row = (array) SmtpRepository::findById( (int) $row['id'] );
-        self::assertSame( 'a"b\'c~1', Encryption::decrypt( (string) $row['oauth_client_secret'] ), 'A blank secret keeps the stored one.' );
+        self::assertSame( 'fake-a"b\'c~1', Encryption::decrypt( (string) $row['oauth_client_secret'] ), 'A blank secret keeps the stored one.' );
         self::assertSame( '', $row['oauth_client_id'], 'A value that is not a GUID is not stored.' );
 
         $_POST = array_merge( $post, array( 'smtp_id' => (string) $row['id'], 'smtp_auth_type' => 'anything' ) );
@@ -317,7 +317,7 @@ final class M365OAuthTest extends FunctionalTestCase {
         self::assertStringContainsString( '<oauth_tenant>' . self::TENANT . '</oauth_tenant>', $xml );
         self::assertStringContainsString( '<oauth_client_id>' . self::CLIENT . '</oauth_client_id>', $xml );
         self::assertStringContainsString( '<oauth_client_secret>' . esc_xml( (string) $account['oauth_client_secret'] ) . '</oauth_client_secret>', $xml );
-        self::assertStringNotContainsString( 's3cr3t~', $xml, 'The secret leaves encrypted.' );
+        self::assertStringNotContainsString( 'fake-s3cr3t~', $xml, 'The secret leaves encrypted.' );
     }
 
     public function test_site_health_does_not_flag_an_app_account(): void {
