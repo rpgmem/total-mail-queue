@@ -12,6 +12,7 @@ namespace TotalMailQueue\Support;
 use TotalMailQueue\Cron\BatchProcessor;
 use TotalMailQueue\Cron\CronLock;
 use TotalMailQueue\Queue\Tracker;
+use TotalMailQueue\Smtp\M365Token;
 use TotalMailQueue\Smtp\PhpMailerCapturer;
 use TotalMailQueue\Sources\Detector;
 use TotalMailQueue\Templates\WooCommerceTokens;
@@ -29,6 +30,7 @@ use TotalMailQueue\Templates\WooCommerceTokens;
  * - {@see DebugCapture}        — the in-flight SMTP debug transcript.
  * - {@see Detector}            — current source marker + per-call context
  *                               + listener-registration idempotency guard.
+ * - {@see M365Token}           — why the last token request failed.
  * - {@see PhpMailerCapturer}   — the `$capturing` flag (in case a capture
  *                               threw mid-flight and left it stuck on).
  * - {@see Tracker}             — the in-flight "instant" mail row id.
@@ -50,6 +52,7 @@ final class RuntimeState {
 		CronLock::reset();
 		DebugCapture::reset();
 		Detector::reset();
+		M365Token::reset();
 		PhpMailerCapturer::reset();
 		Tracker::reset();
 		WooCommerceTokens::reset();

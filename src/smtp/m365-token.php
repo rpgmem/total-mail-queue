@@ -166,6 +166,15 @@ final class M365Token {
 	}
 
 	/**
+	 * Forget the last failure (#276). A token request that failed for a send
+	 * that did not then fail left its reason here, and the next unrelated
+	 * failure in the same process reported Microsoft's reason as its own.
+	 */
+	public static function reset(): void {
+		self::$last_error = '';
+	}
+
+	/**
 	 * Why the last token request failed, cleared once read.
 	 */
 	public static function takeLastError(): string {
