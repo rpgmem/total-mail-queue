@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Total Mail Queue\n"
 "Report-Msgid-Bugs-To: https://github.com/rpgmem/total-mail-queue/issues\n"
-"POT-Creation-Date: 2026-12-24 13:10+0000\n"
+"POT-Creation-Date: 2026-12-24 19:09+0000\n"
 "PO-Revision-Date: 2026-07-25 18:18+0000\n"
 "Last-Translator: Alex Meusburger\n"
 "Language-Team: Português do Brasil\n"
@@ -2985,36 +2985,36 @@ msgid_plural "Secret expires in %d days"
 msgstr[0] "Segredo vence em %d dia"
 msgstr[1] "Segredo vence em %d dias"
 
-#: src/smtp/m365-token.php:90
+#: src/smtp/m365-token.php:110
 msgid "The Tenant ID is not valid: use the Directory (tenant) ID, or the organisation's domain."
 msgstr "O ID do locatário não é válido: use o ID do diretório (locatário) ou o domínio da organização."
 
-#: src/smtp/m365-token.php:93
+#: src/smtp/m365-token.php:113
 msgid "The Client ID is not valid: use the Application (client) ID, a GUID."
 msgstr "O ID do cliente não é válido: use o ID do aplicativo (cliente), um GUID."
 
-#: src/smtp/m365-token.php:96
+#: src/smtp/m365-token.php:116
 msgid "The client secret is missing."
 msgstr "Falta o segredo do cliente."
 
 #. translators: %s: network error
-#: src/smtp/m365-token.php:121
+#: src/smtp/m365-token.php:141
 #, php-format
 msgid "Microsoft could not be reached: %s"
 msgstr "Não foi possível acessar a Microsoft: %s"
 
-#: src/smtp/m365-token.php:132
+#: src/smtp/m365-token.php:152
 msgid "Microsoft refused the sign-in: the client secret has expired. Create a new one in Microsoft Entra → Certificates & secrets and save it in the SMTP account."
 msgstr "A Microsoft recusou o login: o segredo do cliente venceu. Crie um novo em Microsoft Entra → Certificados e segredos e salve-o na conta SMTP."
 
 #. translators: %d: HTTP status code
-#: src/smtp/m365-token.php:137
+#: src/smtp/m365-token.php:157
 #, php-format
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
 #. translators: %s: Microsoft's explanation
-#: src/smtp/m365-token.php:140
+#: src/smtp/m365-token.php:160
 #, php-format
 msgid "Microsoft refused the sign-in: %s"
 msgstr "A Microsoft recusou o login: %s"

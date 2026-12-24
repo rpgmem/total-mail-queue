@@ -2,7 +2,7 @@
 Tags: email, mail, queue, email log, wp_mail
 Requires at least: 6.8
 Tested up to: 7.2
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 Requires PHP: 8.3
 License: AGPLv3 or later
 License URI: https://www.gnu.org/licenses/agpl-3.0.html
@@ -131,5 +131,5 @@ Every release, with what changed and why, is in [CHANGELOG.md](https://github.co
 
 == Upgrade Notice ==
 
-= 3.4.0 =
-A new filter, wp_tmq_ffc_active, decides whether Free Form Certificate sets the Dark Mode. Nothing changes in how mail is queued, sent or shown. Details in CHANGELOG.md.
+= 3.4.1 =
+Fixes: the default bodies of the WordPress emails are translated, uninstall removes cached Microsoft 365 tokens, and a failed send logs its own reason. Nothing changes in how mail is queued or sent. Details in CHANGELOG.md.

@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Total Mail Queue 3.4.0\n"
+"Project-Id-Version: Total Mail Queue 3.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/rpgmem/total-mail-queue/issues\n"
-"POT-Creation-Date: 2026-12-24 13:10+0000\n"
+"POT-Creation-Date: 2026-12-24 19:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2988,36 +2988,36 @@ msgid_plural "Secret expires in %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/smtp/m365-token.php:90
+#: src/smtp/m365-token.php:110
 msgid "The Tenant ID is not valid: use the Directory (tenant) ID, or the organisation's domain."
 msgstr ""
 
-#: src/smtp/m365-token.php:93
+#: src/smtp/m365-token.php:113
 msgid "The Client ID is not valid: use the Application (client) ID, a GUID."
 msgstr ""
 
-#: src/smtp/m365-token.php:96
+#: src/smtp/m365-token.php:116
 msgid "The client secret is missing."
 msgstr ""
 
 #. translators: %s: network error
-#: src/smtp/m365-token.php:121
+#: src/smtp/m365-token.php:141
 #, php-format
 msgid "Microsoft could not be reached: %s"
 msgstr ""
 
-#: src/smtp/m365-token.php:132
+#: src/smtp/m365-token.php:152
 msgid "Microsoft refused the sign-in: the client secret has expired. Create a new one in Microsoft Entra → Certificates & secrets and save it in the SMTP account."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/smtp/m365-token.php:137
+#: src/smtp/m365-token.php:157
 #, php-format
 msgid "HTTP %d"
 msgstr ""
 
 #. translators: %s: Microsoft's explanation
-#: src/smtp/m365-token.php:140
+#: src/smtp/m365-token.php:160
 #, php-format
 msgid "Microsoft refused the sign-in: %s"
 msgstr ""
