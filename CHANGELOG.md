@@ -21,6 +21,7 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 - **The default bodies of the WordPress emails are translated** (#277). Ten bodies never reached the catalogue, so a pt_BR site sent them in English; `bin/i18n.sh` now extracts the `.pot` from the code, and a guard fails when a string has no translation or an entry no call site.
 - **Uninstall removes the cached Microsoft 365 access tokens** (#271). They outlived the plugin in the options table until they expired; a new `Fresh install` job activates, seeds and uninstalls on a real database, and fails on anything of the plugin's left behind.
+- **A failure logs its own reason, not an earlier Microsoft 365 one** (#276). A token request that failed for a send that did not then fail left its reason behind, and the next unrelated failure in the same process logged it; it is now cleared with the rest of the per-request state.
 
 ## [3.4.0] (2026-12-21) — `dfa38bc`
 
