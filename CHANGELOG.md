@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **A demo in WordPress Playground** (#272). The README opens the latest release in the browser, with the queue, the log, SMTP accounts and sources filled by the screenshot seed; `docs/playground/blueprint.json` holds the recipe.
+
 ## [3.4.0] (2026-12-21)
 
 ### Changed

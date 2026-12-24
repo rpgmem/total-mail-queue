@@ -4,6 +4,10 @@
  *
  * Usage: php .github/scripts/screenshots/seed.php /path/to/wp-load.php
  *
+ * The Playground demo (`docs/playground/blueprint.json`, #272) runs it too,
+ * from a `runPHP` step that has already loaded WordPress; keep that entry
+ * working when changing this one.
+ *
  * Run it once, against an EMPTY install with only this plugin active. Every
  * name, address and server below is invented, on the reserved example.org /
  * example.com / example.net domains. Never point this at a site with real

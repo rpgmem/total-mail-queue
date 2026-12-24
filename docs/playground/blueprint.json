@@ -1,0 +1,24 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Total Mail Queue demo",
+		"description": "The latest release of Total Mail Queue with fictitious mail in the queue and the log.",
+		"author": "rpgmem",
+		"categories": [ "Email" ]
+	},
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"login": true,
+	"landingPage": "/wp-admin/admin.php?page=wp_tmq_mail_queue-tab-log",
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": { "resource": "git:directory", "url": "https://github.com/rpgmem/total-mail-queue", "ref": "main" },
+			"options": { "activate": true, "targetFolderName": "total-mail-queue" }
+		},
+		{ "step": "writeFile", "path": "/tmp/tmq-noop.php", "data": "<?php\n" },
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n// The seed reports through STDOUT and STDERR, which Playground does not define.\ndefine( 'STDOUT', fopen( '/tmp/tmq-seed.log', 'w' ) );\ndefine( 'STDERR', STDOUT );\n// The seed loads WordPress from its first argument: it is loaded already.\n$argv = array( 'seed.php', '/tmp/tmq-noop.php' );\nrequire '/wordpress/wp-content/plugins/total-mail-queue/.github/scripts/screenshots/seed.php';\n"
+		}
+	]
+}
