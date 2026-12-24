@@ -7,7 +7,25 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [3.4.0] (2026-12-21)
+## [3.4.1] (2026-12-24)
+
+### Added
+
+- **A demo in WordPress Playground** (#272). The README opens the latest release in the browser, with the queue, the log, SMTP accounts and sources filled by the screenshot seed; `docs/playground/blueprint.json` holds the recipe.
+
+### Changed
+
+- **Contributors find the conventions, and more checks hold them** (#270). `CONTRIBUTING.md` and a Code of Conduct, a dependency review on every pull request, a weekly random-order test alarm, and two guards: no Portuguese comment or source string, and every test or CI credential starts with `fake-`.
+
+- **Agent sessions follow the PR workflow from skills** (#273). The `ship`, `steward` and `i18n-string` skills and the `pre-push-check` agent, adapted from Free Form Certificate; `CLAUDE.md` names each, and a guard holds them to their declared names and models.
+
+### Fixed
+
+- **The default bodies of the WordPress emails are translated** (#277). Ten bodies never reached the catalogue, so a pt_BR site sent them in English; `bin/i18n.sh` now extracts the `.pot` from the code, and a guard fails when a string has no translation or an entry no call site.
+- **Uninstall removes the cached Microsoft 365 access tokens** (#271). They outlived the plugin in the options table until they expired; a new `Fresh install` job activates, seeds and uninstalls on a real database, and fails on anything of the plugin's left behind.
+- **A failure logs its own reason, not an earlier Microsoft 365 one** (#276). A token request that failed for a send that did not then fail left its reason behind, and the next unrelated failure in the same process logged it; it is now cleared with the rest of the per-request state.
+
+## [3.4.0] (2026-12-21) — `dfa38bc`
 
 ### Changed
 

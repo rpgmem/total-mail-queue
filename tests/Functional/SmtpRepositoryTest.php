@@ -87,13 +87,13 @@ final class SmtpRepositoryTest extends FunctionalTestCase {
             array(
                 'name'       => 'Inserted',
                 'host'       => 'h.example.test',
-                'password'   => 'cipher',
+                'password'   => 'fake-cipher',
                 'daily_sent' => 4,
             )
         );
         self::assertGreaterThan( 0, $id );
         self::assertSame( array( $id => 'Inserted' ), SmtpRepository::namesById() );
-        self::assertSame( 'cipher', SmtpRepository::findPasswordById( $id ) );
+        self::assertSame( 'fake-cipher', SmtpRepository::findPasswordById( $id ) );
         self::assertSame( '', SmtpRepository::findPasswordById( $id + 100 ) );
 
         SmtpRepository::update( $id, array( 'name' => 'Renamed' ) );

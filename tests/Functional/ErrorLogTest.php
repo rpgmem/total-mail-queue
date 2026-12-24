@@ -59,6 +59,22 @@ final class ErrorLogTest extends FunctionalTestCase {
         self::assertStringContainsString( 'could not authenticate', $log );
     }
 
+    public function test_a_token_failure_left_behind_does_not_reach_the_next_send(): void {
+        // A token request that failed for a send that did not then fail (#276).
+        $token = \TotalMailQueue\Smtp\M365Token::fetch( 'not a tenant!', 'fake-client', 'fake-secret' );
+        self::assertInstanceOf( \WP_Error::class, $token );
+        RuntimeState::reset();
+
+        $this->setPluginOptions( array( 'enabled' => '1', 'max_retries' => '0' ) );
+        $id = $this->insertQueueItem();
+        Tracker::set( $id );
+        MailFailedHandler::handle( $this->makeError( 'SMTP connect() failed — could not authenticate' ) );
+
+        $log = $this->errorLog( $id );
+        self::assertStringContainsString( 'could not authenticate', $log );
+        self::assertStringNotContainsString( 'Tenant ID', $log );
+    }
+
     public function test_error_log_is_cleared_once_the_email_sends(): void {
         $this->setPluginOptions( array( 'enabled' => '1', 'queue_amount' => 5 ) );
         $id = $this->insertQueueItem( array( 'error_log' => "[2026-01-01] Attempt #1 failed: boom\n" ) );

@@ -127,7 +127,7 @@ final class SmtpPageTest extends FunctionalTestCase {
             'smtp_encryption'    => 'ssl',
             'smtp_auth'          => '1',
             'smtp_username'      => 'me',
-            'smtp_password'      => 'p@ss\'w"rd',
+            'smtp_password'      => 'fake-p@ss\'w"rd',
             'smtp_from_email'    => 'from@example.test',
             'smtp_daily_limit'   => '10',
             'smtp_enabled'       => '1',
@@ -141,7 +141,7 @@ final class SmtpPageTest extends FunctionalTestCase {
         $rows = SmtpRepository::all();
         self::assertCount( 1, $rows );
         self::assertSame( 'ssl', $rows[0]['encryption'] );
-        self::assertSame( 'p@ss\'w"rd', Encryption::decrypt( (string) $rows[0]['password'] ) );
+        self::assertSame( 'fake-p@ss\'w"rd', Encryption::decrypt( (string) $rows[0]['password'] ) );
     }
 
     public function test_save_without_a_password_on_add_stores_an_empty_one(): void {

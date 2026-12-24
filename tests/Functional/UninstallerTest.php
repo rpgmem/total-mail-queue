@@ -86,6 +86,9 @@ final class UninstallerTest extends FunctionalTestCase {
             update_option( $name, $value );
         }
         set_site_transient( GithubUpdater::CACHE_KEY, array( 'version' => '9.9.9' ) );
+        set_transient( 'tmq_m365_token_' . md5( 'one' ), 'fake-token-one', HOUR_IN_SECONDS );
+        set_transient( 'tmq_m365_token_' . md5( 'two' ), 'fake-token-two', HOUR_IN_SECONDS );
+        set_transient( 'tmq_other_cache', 'kept', HOUR_IN_SECONDS );
         Access::setRole( 'editor', Access::MANAGE, true );
 
         Uninstaller::uninstall( $this->root . '/plugin/total-mail-queue.php' );
@@ -94,6 +97,11 @@ final class UninstallerTest extends FunctionalTestCase {
             self::assertFalse( get_option( $name ), $name );
         }
         self::assertFalse( get_site_transient( GithubUpdater::CACHE_KEY ) );
+        self::assertFalse( get_transient( 'tmq_m365_token_' . md5( 'one' ) ), 'A cached access token is a credential.' );
+        self::assertFalse( get_transient( 'tmq_m365_token_' . md5( 'two' ) ) );
+        self::assertFalse( get_option( '_transient_timeout_tmq_m365_token_' . md5( 'one' ) ), 'Its expiry row goes with it.' );
+        self::assertSame( 'kept', get_transient( 'tmq_other_cache' ), 'Only the token prefix is matched.' );
+        delete_transient( 'tmq_other_cache' );
         self::assertFalse( Access::roleHas( 'editor', Access::MANAGE ) );
         self::assertDirectoryDoesNotExist( Paths::attachmentsDir() );
         self::assertDirectoryDoesNotExist( $this->root . '/plugin/attachments' );
