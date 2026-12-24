@@ -30,6 +30,11 @@ class CommentLanguageTest extends TestCase {
 	 *
 	 * @var array<int, string>
 	 */
+	/**
+	 * Test files whose canary source holds i18n calls inside a string.
+	 */
+	private const CANARY_FILES = array( 'tests/Unit/CommentLanguageTest.php', 'tests/Unit/TranslationSourceCoverageTest.php' );
+
 	private const WORDS = array(
 		// Determiners, pronouns and prepositions -- the densest signal in any sentence.
 		'aos', 'ao', 'às', 'à', 'cada', 'cuja', 'cujo', 'das', 'dos', 'ela', 'elas', 'ele', 'eles',
@@ -353,8 +358,8 @@ class CommentLanguageTest extends TestCase {
 		$calls   = 0;
 		$names   = implode( '|', array_map( 'preg_quote', self::I18N ) );
 		foreach ( $sources as $relative => $source ) {
-			// This file's canary holds i18n calls inside a string, which only the regex sees.
-			if ( str_ends_with( $relative, '.php' ) && 'tests/Unit/CommentLanguageTest.php' !== $relative ) {
+			// These files' canaries hold i18n calls inside a string, which only the regex sees.
+			if ( str_ends_with( $relative, '.php' ) && ! in_array( $relative, self::CANARY_FILES, true ) ) {
 				$strings += count( self::source_strings( $source ) );
 				$calls   += (int) preg_match_all( '/(?<![\w>:$])\\\\?(?:' . $names . ')\(\s*([\'"])/', (string) php_strip_whitespace( dirname( __DIR__, 2 ) . '/' . $relative ) );
 			}

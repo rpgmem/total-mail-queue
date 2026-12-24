@@ -16,7 +16,7 @@ These conventions add to the PR-handling rules the session already has; they nev
 ## Conflicts that recur
 
 - `CHANGELOG.md` `[Unreleased]`: keep both bullets, in heading order. Nothing else to judge.
-- `languages/*.mo` and `*.l10n.php`: never hand-merge. Take either side, resolve the `.po` / `.pot`, then run `php bin/compile-translations.php`.
+- `languages/*.mo` and `*.l10n.php`: never hand-merge. Take either side, resolve the `.po`, then run `bash bin/i18n.sh`, which regenerates the `.pot` and recompiles.
 - `*.min.js` / `*.min.css`: take either side, then `npm run build`.
 - A guard's frozen register: regenerate it the way the guard's docblock says, and read the diff before committing it.
 

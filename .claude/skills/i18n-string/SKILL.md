@@ -16,18 +16,15 @@ The rules behind this are in `CLAUDE.md` "Language" and `CLAUDE.md` "Translation
 
 ## 2. The catalogues
 
-This repository has no extraction script: edit `languages/total-mail-queue.pot` and `languages/total-mail-queue-pt_BR.po` by hand (or the `.po` in Loco), keeping the entry shape:
+Never edit the `.pot` or a compiled file by hand. Run the script, translate, run it again:
 
 ```
-#: src/path/to/file.php
-msgid "English source"
-msgstr "Tradução"
+bash bin/i18n.sh
 ```
 
-- In the `.pot` the `msgstr` stays `""`. In the `.po` it is the pt_BR text: an empty one leaves pt_BR rendering the English.
-- A changed source string changes the `msgid` in both files; the old entry goes.
-- Context: a `msgctxt "…"` line above the `msgid`. Plurals: `msgid_plural`, then `msgstr[0]` and `msgstr[1]`.
-- Then recompile; never hand-edit the compiled files: `php bin/compile-translations.php` writes the `.mo` and the `.l10n.php` from the `.po`.
+- It extracts `languages/total-mail-queue.pot` from the sources and the plugin header, merges it into `languages/total-mail-queue-pt_BR.po` (a changed string's old entry goes, a new one arrives with `msgstr ""`) and compiles the `.mo` and the `.l10n.php` through `php bin/compile-translations.php`.
+- Fill each new `msgstr` in the `.po`, by hand or in Loco: an empty one leaves pt_BR rendering the English. Plurals take `msgstr[0]` and `msgstr[1]`.
+- Then run `bash bin/i18n.sh` again to recompile.
 
 ## 3. pt_BR wording
 
@@ -37,5 +34,5 @@ msgstr "Tradução"
 ## 4. Prove it
 
 ```
-vendor/bin/phpunit --filter 'TranslationCatalogueAgreement|CommentLanguage'
+vendor/bin/phpunit --filter 'TranslationSourceCoverage|TranslationCatalogueAgreement|CommentLanguage'
 ```

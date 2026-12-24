@@ -38,7 +38,7 @@ vendor/bin/phpstan analyse                           # static analysis
 vendor/bin/phpcs                                     # WordPress Coding Standards (vendor/bin/phpcbf fixes most)
 npm run lint && npm test                             # ESLint, Stylelint and Vitest
 npm run build                                        # after editing assets/: commit the rebuilt *.min.* files
-php bin/compile-translations.php                     # after editing a .po: recompile the catalogues
+bash bin/i18n.sh                                     # after changing a translatable string: extract, merge, compile
 ```
 
 A new test is seen to fail before it is trusted: break the line it covers, watch it fail, then restore the line.

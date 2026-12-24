@@ -13,6 +13,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 - **Agent sessions follow the PR workflow from skills** (#273). The `ship`, `steward` and `i18n-string` skills and the `pre-push-check` agent, adapted from Free Form Certificate; `CLAUDE.md` names each, and a guard holds them to their declared names and models.
 
+### Fixed
+
+- **The default bodies of the WordPress emails are translated** (#277). Ten bodies never reached the catalogue, so a pt_BR site sent them in English; `bin/i18n.sh` now extracts the `.pot` from the code, and a guard fails when a string has no translation or an entry no call site.
+
 ## [3.4.0] (2026-12-21) — `dfa38bc`
 
 ### Changed
