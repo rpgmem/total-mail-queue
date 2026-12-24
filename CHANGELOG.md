@@ -11,6 +11,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 - **Contributors find the conventions, and more checks hold them** (#270). `CONTRIBUTING.md` and a Code of Conduct, a dependency review on every pull request, a weekly random-order test alarm, and two guards: no Portuguese comment or source string, and every test or CI credential starts with `fake-`.
 
+### Fixed
+
+- **The default bodies of the WordPress emails are translated** (#277). Ten bodies never reached the catalogue, so a pt_BR site sent them in English; `bin/i18n.sh` now extracts the `.pot` from the code, and a guard fails when a string has no translation or an entry no call site.
+
 ## [3.4.0] (2026-12-21) — `dfa38bc`
 
 ### Changed
