@@ -7,6 +7,10 @@ The format follows [Keep a Changelog] (https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- **`glob` is forced to `^15.0.14` and `minimatch` to `^11.0.33`** (#292). The previous floors admitted glob 14.0.8 and minimatch 11.0.10, which carry eight advisories between them; they now resolve 15.0.21 and 11.0.33. A dev/CI dependency only: nothing changes in the zip.
+
 ## [3.4.1] (2026-12-24) — `89241f9`
 
 ### Added
